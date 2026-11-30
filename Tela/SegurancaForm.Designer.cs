@@ -7,7 +7,6 @@ partial class SegurancaForm
     private System.ComponentModel.IContainer components = null;
     private Panel contentPanel;
     private Label sectionTitleLabel;
-    private Label sectionSubtitleLabel;
     private FlowLayoutPanel modulesFlowLayoutPanel;
     private RoundedPanel usuarioCard;
     private RoundedPanel usuarioIconPanel;
@@ -48,7 +47,6 @@ partial class SegurancaForm
     {
         contentPanel = new Panel();
         sectionTitleLabel = new Label();
-        sectionSubtitleLabel = new Label();
         modulesFlowLayoutPanel = new FlowLayoutPanel();
         usuarioCard = new RoundedPanel();
         usuarioIconPanel = new RoundedPanel();
@@ -88,7 +86,6 @@ partial class SegurancaForm
         // 
         contentPanel.BackColor = Color.FromArgb(247, 248, 250);
         contentPanel.Controls.Add(modulesFlowLayoutPanel);
-        contentPanel.Controls.Add(sectionSubtitleLabel);
         contentPanel.Controls.Add(sectionTitleLabel);
         contentPanel.Dock = DockStyle.Fill;
         contentPanel.Location = new Point(0, 0);
@@ -108,17 +105,6 @@ partial class SegurancaForm
         sectionTitleLabel.TabIndex = 0;
         sectionTitleLabel.Text = "Módulos de Segurança";
         // 
-        // sectionSubtitleLabel
-        // 
-        sectionSubtitleLabel.AutoSize = true;
-        sectionSubtitleLabel.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        sectionSubtitleLabel.ForeColor = Color.FromArgb(100, 116, 139);
-        sectionSubtitleLabel.Location = new Point(31, 59);
-        sectionSubtitleLabel.Name = "sectionSubtitleLabel";
-        sectionSubtitleLabel.Size = new Size(394, 19);
-        sectionSubtitleLabel.TabIndex = 1;
-        sectionSubtitleLabel.Text = "Acesse usuários, perfis e permissões do sistema industrial.";
-        // 
         // modulesFlowLayoutPanel
         // 
         modulesFlowLayoutPanel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
@@ -126,10 +112,10 @@ partial class SegurancaForm
         modulesFlowLayoutPanel.Controls.Add(usuarioCard);
         modulesFlowLayoutPanel.Controls.Add(perfilAcessoCard);
         modulesFlowLayoutPanel.Controls.Add(permissaoCard);
-        modulesFlowLayoutPanel.Location = new Point(28, 108);
+        modulesFlowLayoutPanel.Location = new Point(28, 70);
         modulesFlowLayoutPanel.Name = "modulesFlowLayoutPanel";
         modulesFlowLayoutPanel.Padding = new Padding(0, 0, 8, 8);
-        modulesFlowLayoutPanel.Size = new Size(1536, 682);
+        modulesFlowLayoutPanel.Size = new Size(1536, 720);
         modulesFlowLayoutPanel.TabIndex = 2;
         // 
         // usuarioCard

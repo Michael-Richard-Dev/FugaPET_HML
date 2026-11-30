@@ -105,6 +105,39 @@ public sealed class FontePadraoDosCardsTests
         Assert.Equal(Titulo, Medida(Campo(form, "paletizacaoTitleLabel")));
     }
 
+    /// <summary>
+    /// Seguranca tinha uma linha de subtitulo que as outras duas nao tem, e por causa dela a faixa
+    /// de cards comecava 38px mais abaixo. Saiu a pedido do usuario, em 30/11/2026.
+    /// </summary>
+    [Fact]
+    public void Seguranca_NaoTemMaisSubtitulo()
+    {
+        using Control form = Abrir("Seguranca");
+
+        Assert.DoesNotContain(Varrer(form).OfType<Label>(), l => l.Name == "sectionSubtitleLabel");
+    }
+
+    /// <summary>
+    /// E a consequencia visivel do subtitulo: a faixa de cards das tres telas passa a comecar na
+    /// MESMA altura. Medir a altura, e nao so a ausencia do rotulo, e o que prova que a tela ficou
+    /// igual as outras aos olhos de quem usa.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(Telas))]
+    public void AFaixaDeCards_ComecaNaMesmaAlturaNasTresTelas(string tela)
+    {
+        using Control form = Abrir(tela);
+        Control card = Varrer(form).First(c => c.Name.EndsWith("Card", StringComparison.Ordinal));
+
+        int topo = 0;
+        for (Control? atual = card; atual is not null && atual != form; atual = atual.Parent)
+        {
+            topo += atual.Top;
+        }
+
+        Assert.Equal(70, topo);
+    }
+
     // ------------------------------------------------- apoio
 
     private static (float, FontStyle)? Papel(Label rotulo)
