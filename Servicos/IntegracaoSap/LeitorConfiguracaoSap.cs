@@ -175,6 +175,7 @@ public static class LeitorConfiguracaoSap
         IReadOnlyList<string> palletInt012HostsPermitidosArquivo = [];
         // GATE 126V: mapeamento da tara fisica da embalagem do palete. Lista VAZIA por padrao ⇒ fail-closed.
         IReadOnlyList<TaraFisicaEmbalagemConfigurada> tarasFisicasEmbalagemPaleteArquivo = [];
+        string materialEmbalagemPaleteArquivo = Modelo.Processo.PackagingMaterialMvp.PadraoHistorico;
         int timeout = 30;
 
         // Arquivo ausente: e valido carregar a configuracao apenas por variaveis de ambiente.
@@ -223,6 +224,10 @@ public static class LeitorConfiguracaoSap
                     // GATE 126V: tara fisica da embalagem do palete por mandante + centro + material.
                     tarasFisicasEmbalagemPaleteArquivo =
                         LerTarasFisicasEmbalagemPalete(sap, "taras_fisicas_embalagem_palete");
+                    // 30/11/2026: o material de embalagem do palete e cadastro do SAP e muda por mandante.
+                    // Chave ausente ⇒ padrao historico (PALLET01), para nao alterar instalacao antiga.
+                    materialEmbalagemPaleteArquivo = LerTexto(
+                        sap, "material_embalagem_palete", Modelo.Processo.PackagingMaterialMvp.PadraoHistorico);
                     timeout = LerInteiro(sap, "timeout_segundos", 30);
                 }
             }
@@ -327,6 +332,7 @@ public static class LeitorConfiguracaoSap
             // GATE 126V: SOMENTE arquivo. Nao ha variavel de ambiente para a tara fisica — ela e dado
             // operacional versionavel por instalacao, nao capability, e nao deve persistir em User/Machine.
             TarasFisicasEmbalagemPalete = tarasFisicasEmbalagemPaleteArquivo,
+            MaterialEmbalagemPalete = materialEmbalagemPaleteArquivo,
             // GATE 126X: registra, NA PROPRIA configuracao carregada, se o perfil local lido do arquivo foi
             // reconhecido como Q. E a mesma variavel que o 120G ja usava para conceder os defaults Q.
             PerfilLocalQ = perfilQ,

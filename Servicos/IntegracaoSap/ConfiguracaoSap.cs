@@ -401,6 +401,15 @@ public sealed class ConfiguracaoSap
     public IReadOnlyList<Modelo.IntegracaoSap.TaraFisicaEmbalagemConfigurada> TarasFisicasEmbalagemPalete { get; init; } = [];
 
     /// <summary>
+    /// Material de embalagem do palete (PackagingMaterial do INT012) DESTA instalacao. Origem:
+    /// configuracao.sap.json, secao "sap" / "material_embalagem_palete". O material e cadastro do SAP e
+    /// muda por mandante — em 30/11/2026 o QAS110 passou a usar 34000004, enquanto PALLET01 nao existe
+    /// naquele mandante. Chave ausente ⇒ <see cref="Modelo.Processo.PackagingMaterialMvp.PadraoHistorico"/>,
+    /// para que instalacao sem a chave se comporte como antes.
+    /// </summary>
+    public string MaterialEmbalagemPalete { get; init; } = Modelo.Processo.PackagingMaterialMvp.PadraoHistorico;
+
+    /// <summary>
     /// Endpoint consultável (somente leitura) do serviço de norma/estrutura de embalagem do Produto Acabado
     /// (Integration Suite, contrato INT012 — ex.: .../ZAPI_PACKAGING_SRV/GetPackagingSet). Independente das
     /// demais APIs; quando vazio, a consulta da norma fica indisponível (sem fallback fictício).

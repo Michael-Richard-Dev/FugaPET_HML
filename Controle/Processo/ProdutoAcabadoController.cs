@@ -393,6 +393,12 @@ public sealed class ProdutoAcabadoController
     /// <summary>REV4-Â§4: true quando o gate FUGAPET_SAP_PA_PIPELINE_ENABLED estÃ¡ ligado (independe de store/disponibilidade).</summary>
     public bool PipelinePaGateHabilitado => _configuracaoSap.ProdutoAcabadoPipelineHabilitado;
 
+    /// <summary>
+    /// Material de embalagem do palete DESTA instalacao (configuracao.sap.json). A tela preenche o campo
+    /// somente-leitura com ele e o guard pre-claim recusa qualquer outro.
+    /// </summary>
+    public string MaterialEmbalagemPalete => _configuracaoSap.MaterialEmbalagemPalete;
+
     /// <summary>REV4-Â§5: true SOMENTE quando gate ligado E store persistente definitivo disponÃ­vel (orquestrador composto).</summary>
     public bool PipelinePaDisponivel => _composicaoPipeline.Disponivel;
 
@@ -627,10 +633,10 @@ public sealed class ProdutoAcabadoController
             return ResultadoPaleteInt012.NaoEnviado(preview.Mensagem);
         }
 
-        // GATE 047-CH: contrato MVP CONGELADO — só PackagingMaterialMvp.Permitido (PALLET01) é homologado no SAP.
-        // Material diferente/vazio/NULL (ex.: PALLET02/03/05 inexistentes no A_Product) ⇒ BLOQUEIA LOCALMENTE ANTES
-        // de qualquer claim/tentativa/POST_FORMACAO_INICIADO/CPI/SAP. Evita HTTP 500 e HUs filhas sem parent.
-        if (!PackagingMaterialMvp.Autorizado(palete.PackagingMaterial))
+        // GATE 047-CH: só o material de embalagem DESTA instalação é aceito. Material diferente/vazio/NULL
+        // (ex.: um código que não existe no A_Product daquele mandante) ⇒ BLOQUEIA LOCALMENTE ANTES de
+        // qualquer claim/tentativa/POST_FORMACAO_INICIADO/CPI/SAP. Evita HTTP 500 e HUs filhas sem parent.
+        if (!PackagingMaterialMvp.Autorizado(palete.PackagingMaterial, MaterialEmbalagemPalete))
         {
             return ResultadoPaleteInt012.NaoEnviado("Material de embalagem não autorizado para integração SAP.");
         }

@@ -324,9 +324,9 @@ public sealed class PaletizacaoForm : Form
         linha.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         linha.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 170F));
         linha.Controls.Add(new Label { Text = "Material embalagem", Font = FonteLabel, ForeColor = CorHeaderEscuro, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }, 0, 0);
-        // GATE 047-CH: contrato MVP CONGELADO — material fixo (PackagingMaterialMvp.Permitido = PALLET01), auto-preenchido
+        // GATE 047-CH: o material vem da configuracao DESTA instalacao (muda por mandante), auto-preenchido
         // e NÃO editável pelo operador (ReadOnly). Campo preservado no layout aprovado.
-        materialEmbalagemTextBox = new TextBox { Dock = DockStyle.Fill, Font = new Font("Segoe UI", 10F), Margin = new Padding(0, 4, 8, 4), Text = PackagingMaterialMvp.Permitido, ReadOnly = true, TabStop = false, BackColor = Color.FromArgb(245, 247, 250) };
+        materialEmbalagemTextBox = new TextBox { Dock = DockStyle.Fill, Font = new Font("Segoe UI", 10F), Margin = new Padding(0, 4, 8, 4), Text = _controller.MaterialEmbalagemPalete, ReadOnly = true, TabStop = false, BackColor = Color.FromArgb(245, 247, 250) };
         linha.Controls.Add(materialEmbalagemTextBox, 1, 0);
         gravarPaleteButton = CriarBotao("GRAVAR PALETE", 0, 170, CorFugaVermelho);
         gravarPaleteButton.Dock = DockStyle.Fill;

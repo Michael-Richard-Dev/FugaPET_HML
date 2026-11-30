@@ -204,22 +204,38 @@ public sealed class PaletizacaoControllerTests
         }
     }
 
-    [Theory] // GATE 047-CH: regra MVP centralizada — só PALLET01 (trim, case-insensitive); vazio/NULL/outros ⇒ false.
-    [InlineData("PALLET01", true)]
-    [InlineData("pallet01", true)]
-    [InlineData("  PALLET01  ", true)]
-    [InlineData("PALLET02", false)]
-    [InlineData("PALLET03", false)]
-    [InlineData("PALLET05", false)]
-    [InlineData("", false)]
-    [InlineData("   ", false)]
-    [InlineData(null, false)]
-    public void PackagingMaterialMvp_AutorizaSomentePallet01(string? material, bool esperado)
-        => Assert.Equal(esperado, FugaPET_HML.Modelo.Processo.PackagingMaterialMvp.Autorizado(material));
+    [Theory] // GATE 047-CH: só o material CONFIGURADO (trim, case-insensitive); vazio/NULL/outros ⇒ false.
+    [InlineData("PALLET01", "PALLET01", true)]
+    [InlineData("pallet01", "PALLET01", true)]
+    [InlineData("  PALLET01  ", "PALLET01", true)]
+    [InlineData("PALLET02", "PALLET01", false)]
+    [InlineData("PALLET05", "PALLET01", false)]
+    [InlineData("", "PALLET01", false)]
+    [InlineData("   ", "PALLET01", false)]
+    [InlineData(null, "PALLET01", false)]
+    // 30/11/2026: no QAS110 o material passou a ser 34000004 — PALLET01 nao existe naquele mandante.
+    [InlineData("34000004", "34000004", true)]
+    [InlineData("  34000004 ", "34000004", true)]
+    [InlineData("PALLET01", "34000004", false)]
+    [InlineData("34000004", "PALLET01", false)]
+    // Sem material declarado na instalacao nao se envia palete nenhum.
+    [InlineData("34000004", "", false)]
+    [InlineData("34000004", null, false)]
+    public void PackagingMaterialMvp_AutorizaSomenteOMaterialConfigurado(
+        string? material, string? configurado, bool esperado)
+        => Assert.Equal(
+            esperado,
+            FugaPET_HML.Modelo.Processo.PackagingMaterialMvp.Autorizado(material, configurado));
 
-    [Fact] // ponto único da regra MVP
-    public void PackagingMaterialMvp_Permitido_EhPallet01()
-        => Assert.Equal("PALLET01", FugaPET_HML.Modelo.Processo.PackagingMaterialMvp.Permitido);
+    [Fact] // instalacao sem a chave continua se comportando como antes
+    public void PackagingMaterialMvp_PadraoHistorico_EhPallet01()
+        => Assert.Equal("PALLET01", FugaPET_HML.Modelo.Processo.PackagingMaterialMvp.PadraoHistorico);
+
+    [Fact] // a configuracao nasce com o padrao historico, nao vazia (vazio bloquearia todo palete)
+    public void ConfiguracaoSap_MaterialEmbalagemPalete_NasceComPadraoHistorico()
+        => Assert.Equal(
+            FugaPET_HML.Modelo.Processo.PackagingMaterialMvp.PadraoHistorico,
+            new FugaPET_HML.Servicos.IntegracaoSap.ConfiguracaoSap().MaterialEmbalagemPalete);
 
     private static string ExtrairBloco(string fonte, string inicio, string fim)
     {

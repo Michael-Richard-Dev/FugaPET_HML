@@ -165,12 +165,18 @@ public sealed class PaletizacaoFormTests
     }
 
     [Fact] // GATE 047-CH: Material embalagem = PALLET01 automático e NÃO editável (contrato MVP congelado, centralizado).
-    public void Form_MaterialEmbalagem_PALLET01_Fixo_NaoEditavel()
+    public void Form_MaterialEmbalagem_VemDaConfiguracao_NaoEditavel()
     {
         string f = Fonte();
         Assert.Contains("Material embalagem", f, StringComparison.Ordinal);
-        Assert.Contains("Text = PackagingMaterialMvp.Permitido, ReadOnly = true, TabStop = false", f, StringComparison.Ordinal);
+        // 30/11/2026: o material deixou de ser constante — ele muda por mandante e vem da configuracao
+        // da instalacao. O campo continua somente leitura, como antes.
+        Assert.Contains(
+            "Text = _controller.MaterialEmbalagemPalete, ReadOnly = true, TabStop = false",
+            f,
+            StringComparison.Ordinal);
         Assert.DoesNotContain("\"PALLET01\"", f, StringComparison.Ordinal);
+        Assert.DoesNotContain("\"34000004\"", f, StringComparison.Ordinal);
     }
 
     private static string Bloco(string fonte, string inicio, string fim)
