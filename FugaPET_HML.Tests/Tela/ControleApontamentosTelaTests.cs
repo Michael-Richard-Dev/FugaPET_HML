@@ -105,8 +105,9 @@ public sealed class ControleApontamentosTelaTests
         // Não reproduzir o laranja do SISCOMP: nenhuma cor laranja nomeada é usada.
         Assert.DoesNotContain("Color.Orange", designer, StringComparison.Ordinal);
         Assert.DoesNotContain("Color.DarkOrange", designer, StringComparison.Ordinal);
-        // A paleta é a do FugaPET (acento vermelho institucional).
-        Assert.Contains("CorAcento = Color.FromArgb(229, 27, 43)", designer, StringComparison.Ordinal);
+        // A paleta e a do FugaPET. Reskin da linha Q: o acento vermelho (229, 27, 43) passou a
+        // laranja (200, 78, 10) — a mesma troca ja registrada no teste do Resultado de Apontamento.
+        Assert.Contains("CorAcento = Color.FromArgb(200, 78, 10)", designer, StringComparison.Ordinal);
     }
 
     [Fact]
