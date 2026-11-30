@@ -40,7 +40,7 @@ public sealed class ProcessoProducaoTresCardsRemovidosTests
         Assert.DoesNotContain("OpenProcessoConsumoMaterialAsync", painel, StringComparison.Ordinal);
         Assert.DoesNotContain("OpenProcessoSemiAcabadoAsync", painel, StringComparison.Ordinal);
 
-        foreach (string tecla in new[] { "F1", "F2", "F3", "F4", "F5" })
+        foreach (string tecla in new[] { "F1", "F2", "F3", "F4" })
         {
             Assert.Contains(
                 $"e.KeyCode == Keys.{tecla} && _currentContentView == _processoProducaoForm",
@@ -49,7 +49,7 @@ public sealed class ProcessoProducaoTresCardsRemovidosTests
         }
 
         // e as teclas que sobravam das portas antigas não ficaram penduradas
-        foreach (string tecla in new[] { "F6", "F7", "F8" })
+        foreach (string tecla in new[] { "F5", "F6", "F7", "F8" })
         {
             Assert.DoesNotContain(
                 $"e.KeyCode == Keys.{tecla} && _currentContentView == _processoProducaoForm",

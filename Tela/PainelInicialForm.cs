@@ -1205,7 +1205,6 @@ public partial class PainelInicialForm : Form
         view.EntradaMateriaPrimaRequested += async (_, _) => await OpenProcessoEntradaProdutoAsync(global::FugaPET_HML.Modelo.Processo.ModoEntradaMaterial.RecebimentoMercadoria);
         view.ProcessoProdutoAcabadoRequested += async (_, _) => await OpenProcessoProdutoAcabadoAsync();
         view.ControleApontamentosRequested += async (_, _) => await OpenControleApontamentosAsync();
-        view.OrdensAndamentoRequested += async (_, _) => await OpenConsultaOrdemProducaoAsync();
         view.PaletizacaoRequested += async (_, _) => await OpenPaletizacaoAsync();
 
         return view;
@@ -1327,23 +1326,6 @@ public partial class PainelInicialForm : Form
             MessageBoxButtons.OK,
             MessageBoxIcon.Warning);
         return false;
-    }
-
-    private async Task OpenConsultaOrdemProducaoAsync()
-    {
-        if (!await PermiteAbrirTelaAsync(PermissoesSistema.Modulos.ProcessoProducao, PermissoesSistema.Rotinas.OrdemAndamento, "Consulta de Ordem de Produção")) return;
-        using Consulta.ConsultaOrdemProducaoForm form = new();
-
-        Hide();
-
-        try
-        {
-            form.ShowDialog(this);
-        }
-        finally
-        {
-            Show();
-        }
     }
 
     private bool PodeAbrirProcesso()
@@ -1516,22 +1498,10 @@ public partial class PainelInicialForm : Form
                 return;
             }
 
-            await OpenConsultaOrdemProducaoAsync();
-            e.Handled = true;
-        }
-
-        if (e.KeyCode == Keys.F4 && _currentContentView == _processoProducaoForm)
-        {
-            if (!await PodeAcessarModuloAsync(PermissoesSistema.Modulos.ProcessoProducao, "Leitura de Produção"))
-            {
-                e.Handled = true;
-                return;
-            }
-
             await OpenControleApontamentosAsync();
             e.Handled = true;
         }
-        if (e.KeyCode == Keys.F5 && _currentContentView == _processoProducaoForm)
+        if (e.KeyCode == Keys.F4 && _currentContentView == _processoProducaoForm)
         {
             if (!await PodeAcessarModuloAsync(PermissoesSistema.Modulos.ProcessoProducao, "Leitura de Produção"))
             {

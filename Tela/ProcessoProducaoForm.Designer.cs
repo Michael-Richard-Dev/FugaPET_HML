@@ -15,14 +15,6 @@ partial class ProcessoProducaoForm
     private Label processStatusLabel;
     private Label processShortcutLabel;
     private Label processArrowLabel;
-    private RoundedPanel ordensAndamentoCard;
-    private RoundedPanel ordensIconPanel;
-    private Label ordensIconLabel;
-    private Label ordensTitleLabel;
-    private Label ordensDescriptionLabel;
-    private Label ordensStatusLabel;
-    private Label ordensShortcutLabel;
-    private Label ordensArrowLabel;
     private RoundedPanel controleApontamentosCard;
     private RoundedPanel apontamentosIconPanel;
     private Label apontamentosIconLabel;
@@ -71,14 +63,6 @@ partial class ProcessoProducaoForm
         processStatusLabel = new Label();
         processShortcutLabel = new Label();
         processArrowLabel = new Label();
-        ordensAndamentoCard = new RoundedPanel();
-        ordensIconPanel = new RoundedPanel();
-        ordensIconLabel = new Label();
-        ordensTitleLabel = new Label();
-        ordensDescriptionLabel = new Label();
-        ordensStatusLabel = new Label();
-        ordensShortcutLabel = new Label();
-        ordensArrowLabel = new Label();
         controleApontamentosCard = new RoundedPanel();
         apontamentosIconPanel = new RoundedPanel();
         apontamentosIconLabel = new Label();
@@ -106,8 +90,6 @@ partial class ProcessoProducaoForm
         contentPanel.SuspendLayout();
         processoProdutoAcabadoCard.SuspendLayout();
         processIconPanel.SuspendLayout();
-        ordensAndamentoCard.SuspendLayout();
-        ordensIconPanel.SuspendLayout();
         entradaProdutoCard.SuspendLayout();
         entradaIconPanel.SuspendLayout();
         entradaQuimicosCard.SuspendLayout();
@@ -120,7 +102,6 @@ partial class ProcessoProducaoForm
         contentPanel.Controls.Add(sectionTitleLabel);
         contentPanel.Controls.Add(entradaProdutoCard);
         contentPanel.Controls.Add(processoProdutoAcabadoCard);
-        contentPanel.Controls.Add(ordensAndamentoCard);
         contentPanel.Controls.Add(controleApontamentosCard);
         contentPanel.Controls.Add(entradaQuimicosCard);
         contentPanel.Dock = DockStyle.Fill;
@@ -255,118 +236,6 @@ partial class ProcessoProducaoForm
         processArrowLabel.Text = "→";
         processArrowLabel.TextAlign = ContentAlignment.MiddleCenter;
         //
-        // ordensAndamentoCard
-        //
-        ordensAndamentoCard.BackColor = Color.Transparent;
-        ordensAndamentoCard.BorderColor = Color.FromArgb(226, 232, 240);
-        ordensAndamentoCard.Controls.Add(ordensIconPanel);
-        ordensAndamentoCard.Controls.Add(ordensTitleLabel);
-        ordensAndamentoCard.Controls.Add(ordensDescriptionLabel);
-        ordensAndamentoCard.Controls.Add(ordensStatusLabel);
-        ordensAndamentoCard.Controls.Add(ordensShortcutLabel);
-        ordensAndamentoCard.Controls.Add(ordensArrowLabel);
-        ordensAndamentoCard.Cursor = Cursors.Hand;
-        ordensAndamentoCard.Location = new Point(540, 336);
-        ordensAndamentoCard.Name = "ordensAndamentoCard";
-        ordensAndamentoCard.ShadowBlur = 0;
-        ordensAndamentoCard.ShadowOffsetY = 0;
-        ordensAndamentoCard.Size = new Size(240, 250);
-        ordensAndamentoCard.TabIndex = 3;
-        //
-        // ordensIconPanel
-        //
-        ordensIconPanel.BackColor = Color.Transparent;
-        ordensIconPanel.BorderRadius = 9;
-        ordensIconPanel.Controls.Add(ordensIconLabel);
-        ordensIconPanel.Cursor = Cursors.Hand;
-        ordensIconPanel.FillColor = Color.FromArgb(253, 228, 211);
-        ordensIconPanel.Location = new Point(92, 20);
-        ordensIconPanel.Name = "ordensIconPanel";
-        ordensIconPanel.ShadowBlur = 0;
-        ordensIconPanel.ShadowOffsetY = 0;
-        ordensIconPanel.Size = new Size(56, 56);
-        ordensIconPanel.TabIndex = 0;
-        //
-        // ordensIconLabel
-        //
-        ordensIconLabel.BackColor = Color.Transparent;
-        ordensIconLabel.Cursor = Cursors.Hand;
-        ordensIconLabel.Dock = DockStyle.Fill;
-        ordensIconLabel.Font = new Font("Segoe MDL2 Assets", 22F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        ordensIconLabel.ForeColor = Color.FromArgb(200, 78, 10);
-        ordensIconLabel.ImageAlign = ContentAlignment.MiddleCenter;
-        ordensIconLabel.Location = new Point(0, 0);
-        ordensIconLabel.Name = "ordensIconLabel";
-        ordensIconLabel.Size = new Size(56, 56);
-        ordensIconLabel.TabIndex = 0;
-        ordensIconLabel.Text = "";
-        ordensIconLabel.TextAlign = ContentAlignment.MiddleCenter;
-        //
-        // ordensTitleLabel
-        //
-        ordensTitleLabel.BackColor = Color.Transparent;
-        ordensTitleLabel.Cursor = Cursors.Hand;
-        ordensTitleLabel.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        ordensTitleLabel.ForeColor = Color.FromArgb(17, 24, 39);
-        ordensTitleLabel.Location = new Point(20, 92);
-        ordensTitleLabel.Name = "ordensTitleLabel";
-        ordensTitleLabel.Size = new Size(202, 62);
-        ordensTitleLabel.TabIndex = 1;
-        ordensTitleLabel.Text = "Ordens em\r\nAndamento";
-        ordensTitleLabel.TextAlign = ContentAlignment.MiddleCenter;
-        //
-        // ordensDescriptionLabel
-        //
-        ordensDescriptionLabel.BackColor = Color.Transparent;
-        ordensDescriptionLabel.Cursor = Cursors.Hand;
-        ordensDescriptionLabel.Font = new Font("Segoe UI", 9.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        ordensDescriptionLabel.ForeColor = Color.FromArgb(75, 85, 99);
-        ordensDescriptionLabel.Location = new Point(20, 156);
-        ordensDescriptionLabel.Name = "ordensDescriptionLabel";
-        ordensDescriptionLabel.Size = new Size(175, 46);
-        ordensDescriptionLabel.TabIndex = 2;
-        ordensDescriptionLabel.Text = "Consulta das ordens em\r\nexecução / Integração SAP.";
-        ordensDescriptionLabel.TextAlign = ContentAlignment.MiddleCenter;
-        //
-        // ordensStatusLabel
-        //
-        ordensStatusLabel.BackColor = Color.FromArgb(220, 252, 231);
-        ordensStatusLabel.Cursor = Cursors.Hand;
-        ordensStatusLabel.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        ordensStatusLabel.ForeColor = Color.FromArgb(22, 163, 74);
-        ordensStatusLabel.Location = new Point(20, 214);
-        ordensStatusLabel.Name = "ordensStatusLabel";
-        ordensStatusLabel.Size = new Size(82, 28);
-        ordensStatusLabel.TabIndex = 3;
-        ordensStatusLabel.Text = "Disponível";
-        ordensStatusLabel.TextAlign = ContentAlignment.MiddleCenter;
-        //
-        // ordensShortcutLabel
-        //
-        ordensShortcutLabel.BackColor = Color.FromArgb(243, 244, 246);
-        ordensShortcutLabel.Cursor = Cursors.Hand;
-        ordensShortcutLabel.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        ordensShortcutLabel.ForeColor = Color.FromArgb(75, 85, 99);
-        ordensShortcutLabel.Location = new Point(110, 214);
-        ordensShortcutLabel.Name = "ordensShortcutLabel";
-        ordensShortcutLabel.Size = new Size(38, 28);
-        ordensShortcutLabel.TabIndex = 4;
-        ordensShortcutLabel.Text = "F3";
-        ordensShortcutLabel.TextAlign = ContentAlignment.MiddleCenter;
-        //
-        // ordensArrowLabel
-        //
-        ordensArrowLabel.BackColor = Color.Transparent;
-        ordensArrowLabel.Cursor = Cursors.Hand;
-        ordensArrowLabel.Font = new Font("Segoe UI", 21F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        ordensArrowLabel.ForeColor = Color.FromArgb(200, 78, 10);
-        ordensArrowLabel.Location = new Point(190, 207);
-        ordensArrowLabel.Name = "ordensArrowLabel";
-        ordensArrowLabel.Size = new Size(32, 36);
-        ordensArrowLabel.TabIndex = 5;
-        ordensArrowLabel.Text = "→";
-        ordensArrowLabel.TextAlign = ContentAlignment.MiddleCenter;
-        //
         // controleApontamentosCard
         //
         controleApontamentosCard.BackColor = Color.Transparent;
@@ -463,7 +332,7 @@ partial class ProcessoProducaoForm
         apontamentosShortcutLabel.Name = "apontamentosShortcutLabel";
         apontamentosShortcutLabel.Size = new Size(38, 28);
         apontamentosShortcutLabel.TabIndex = 4;
-        apontamentosShortcutLabel.Text = "F4";
+        apontamentosShortcutLabel.Text = "F3";
         apontamentosShortcutLabel.TextAlign = ContentAlignment.MiddleCenter;
         //
         // apontamentosArrowLabel
@@ -717,8 +586,6 @@ partial class ProcessoProducaoForm
         contentPanel.ResumeLayout(false);
         processoProdutoAcabadoCard.ResumeLayout(false);
         processIconPanel.ResumeLayout(false);
-        ordensAndamentoCard.ResumeLayout(false);
-        ordensIconPanel.ResumeLayout(false);
         entradaProdutoCard.ResumeLayout(false);
         entradaIconPanel.ResumeLayout(false);
         entradaQuimicosCard.ResumeLayout(false);

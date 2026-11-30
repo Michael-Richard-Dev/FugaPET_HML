@@ -18,7 +18,6 @@ public partial class ProcessoProducaoForm : UserControl
     public event EventHandler? EntradaMateriaPrimaRequested;
     public event EventHandler? EntradaQuimicosRequested;
     public event EventHandler? ProcessoProdutoAcabadoRequested;
-    public event EventHandler? OrdensAndamentoRequested;
     public event EventHandler? PaletizacaoRequested;
 
     /// <summary>Controle de Apontamentos (F8): leitura/início/término das operações da OP.</summary>
@@ -63,7 +62,7 @@ public partial class ProcessoProducaoForm : UserControl
             new Point(28, 602),
             "Paletização por\r\nHU",
             "Formação de paletes\r\npor HU de caixas",
-            "F5",
+            "F4",
             out paletizacaoIconLabel,
             out paletizacaoTitleLabel,
             out paletizacaoDescriptionLabel,
@@ -82,7 +81,6 @@ public partial class ProcessoProducaoForm : UserControl
             entradaProdutoCard,
             entradaQuimicosCard,
             processoProdutoAcabadoCard,
-            ordensAndamentoCard,
             controleApontamentosCard,
             paletizacaoCard!
         ];
@@ -232,13 +230,11 @@ public partial class ProcessoProducaoForm : UserControl
         entradaIconLabel.Image = new Bitmap(source);
         entradaQuimicosIconLabel.Image = new Bitmap(source);
         processIconLabel.Image = new Bitmap(source);
-        ordensIconLabel.Image = new Bitmap(source);
         apontamentosIconLabel.Image = new Bitmap(source);
         if (paletizacaoIconLabel is not null) { paletizacaoIconLabel.Image = new Bitmap(source); }
         entradaIconLabel.Text = string.Empty;
         entradaQuimicosIconLabel.Text = string.Empty;
         processIconLabel.Text = string.Empty;
-        ordensIconLabel.Text = string.Empty;
         apontamentosIconLabel.Text = string.Empty;
         if (paletizacaoIconLabel is not null) { paletizacaoIconLabel.Text = string.Empty; }
     }
@@ -302,14 +298,6 @@ public partial class ProcessoProducaoForm : UserControl
 
 
 
-        ordensAndamentoCard.Click += OnOrdensAndamentoClick;
-        ordensIconPanel.Click += OnOrdensAndamentoClick;
-        ordensIconLabel.Click += OnOrdensAndamentoClick;
-        ordensTitleLabel.Click += OnOrdensAndamentoClick;
-        ordensDescriptionLabel.Click += OnOrdensAndamentoClick;
-        ordensStatusLabel.Click += OnOrdensAndamentoClick;
-        ordensShortcutLabel.Click += OnOrdensAndamentoClick;
-        ordensArrowLabel.Click += OnOrdensAndamentoClick;
 
         // Controle de Apontamentos (F8): todos os controles do card acionam o mesmo evento.
         controleApontamentosCard.Click += OnControleApontamentosClick;
@@ -351,11 +339,6 @@ public partial class ProcessoProducaoForm : UserControl
     private void OnProcessoProdutoAcabadoClick(object? sender, EventArgs e)
     {
         ProcessoProdutoAcabadoRequested?.Invoke(this, EventArgs.Empty);
-    }
-
-    private void OnOrdensAndamentoClick(object? sender, EventArgs e)
-    {
-        OrdensAndamentoRequested?.Invoke(this, EventArgs.Empty);
     }
 
     private void OnControleApontamentosClick(object? sender, EventArgs e)

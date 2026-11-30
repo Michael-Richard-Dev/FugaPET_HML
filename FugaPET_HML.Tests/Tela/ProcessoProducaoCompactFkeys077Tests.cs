@@ -14,9 +14,8 @@ public sealed class ProcessoProducaoCompactFkeys077Tests
         // ficaram ocupam F1..F5 SEM LACUNA, que e a regra do GATE 077 desde a primeira remocao.
         { "entradaProdutoCard", "F1", new Point(28, 70) },
         { "processoProdutoAcabadoCard", "F2", new Point(284, 70) },
-        { "ordensAndamentoCard", "F3", new Point(540, 70) },
-        { "controleApontamentosCard", "F4", new Point(796, 70) },
-        { "paletizacaoCard", "F5", new Point(28, 336) }
+        { "controleApontamentosCard", "F3", new Point(540, 70) },
+        { "paletizacaoCard", "F4", new Point(796, 70) }
     };
 
     [Theory]
@@ -52,9 +51,8 @@ public sealed class ProcessoProducaoCompactFkeys077Tests
     [Theory]
     [InlineData("F1", "OpenProcessoEntradaProdutoAsync()")]
     [InlineData("F2", "OpenProcessoProdutoAcabadoAsync()")]
-    [InlineData("F3", "OpenConsultaOrdemProducaoAsync()")]
-    [InlineData("F4", "OpenControleApontamentosAsync()")]
-    [InlineData("F5", "OpenPaletizacaoAsync()")]
+    [InlineData("F3", "OpenControleApontamentosAsync()")]
+    [InlineData("F4", "OpenPaletizacaoAsync()")]
     public void AtalhoReal_AbreModuloCorrespondente(string tecla, string chamada)
     {
         string painel = LerArquivo("Tela", "PainelInicialForm.cs");
@@ -85,7 +83,7 @@ public sealed class ProcessoProducaoCompactFkeys077Tests
     }
 
     [Fact]
-    public void AtalhosVisuaisEBindingsReais_SaoEquivalentesDeF1AteF5()
+    public void AtalhosVisuaisEBindingsReais_SaoEquivalentesDeF1AteF4()
     {
         using ProcessoProducaoForm form = new();
         string painel = LerArquivo("Tela", "PainelInicialForm.cs");
