@@ -664,9 +664,11 @@ summaryTipTextLabel.AutoEllipsis = true;
         maximizeWindowLabel.Click += (_, _) => ToggleWindowState();
         closeWindowLabel.Click += (_, _) => Close();
 
-        ConfigureTitleButtonHover(minimizeWindowLabel, Color.FromArgb(36, 46, 61));
-        ConfigureTitleButtonHover(maximizeWindowLabel, Color.FromArgb(36, 46, 61));
-        ConfigureTitleButtonHover(closeWindowLabel, Color.FromArgb(200, 78, 10));
+        // 30/11/2026: mais uma tela com copia PROPRIA do realce e a cor cravada (36,46,61), de antes
+        // do cabecalho virar laranja — o maximizar acendia preto. O helper deriva o realce da cor do
+        // proprio cabecalho.
+        Comum.BarraDeTituloHelper.AplicarRealceDosBotoes(
+            customTitleBarPanel, minimizeWindowLabel, maximizeWindowLabel, closeWindowLabel);
         //voltarButton.Click += (_, _) => Close();
         AlignHeaderRightControls();
     }
@@ -700,14 +702,6 @@ summaryTipTextLabel.AutoEllipsis = true;
         WindowState = WindowState == FormWindowState.Maximized
             ? FormWindowState.Normal
             : FormWindowState.Maximized;
-    }
-
-    private static void ConfigureTitleButtonHover(Label button, Color hoverColor)
-    {
-        Color normalColor = button.BackColor;
-
-        button.MouseEnter += (_, _) => button.BackColor = hoverColor;
-        button.MouseLeave += (_, _) => button.BackColor = normalColor;
     }
 
     private void ConfigureFooterDate()
@@ -1488,10 +1482,40 @@ summaryTipTextLabel.AutoEllipsis = true;
 
             RecarregarComboModulos(modulos);
 
-            _modulosListBox.Items.Clear();
-            foreach (string modulo in modulos)
+            // A LISTA SO E REPOVOADA QUANDO OS MODULOS REALMENTE MUDAM, e a selecao e preservada.
+            // Era daqui que vinha o "so funciona no segundo clique" (relatado em 30/11/2026): clicar
+            // num modulo ajustava o combo do filtro, o combo disparava esta atualizacao, e o
+            // Items.Clear() logo abaixo APAGAVA a selecao recem-feita. O filtro valia — a grade
+            // mostrava "7 de 98" — mas o item ficava sem realce. No segundo clique o combo ja estava
+            // no mesmo valor, nao disparava nada, e por isso a selecao "pegava".
+            string? moduloDaLista = _modulosListBox.SelectedItem as string;
+            bool listaMudou = _modulosListBox.Items.Count != modulos.Count
+                || modulos.Where((m, i) => !string.Equals(m, _modulosListBox.Items[i]?.ToString(), StringComparison.Ordinal)).Any();
+
+            if (listaMudou)
             {
-                _modulosListBox.Items.Add(modulo);
+                _repovoandoModulos = true;
+                try
+                {
+                    _modulosListBox.Items.Clear();
+                    foreach (string modulo in modulos)
+                    {
+                        _modulosListBox.Items.Add(modulo);
+                    }
+
+                    if (moduloDaLista is not null)
+                    {
+                        int indice = _modulosListBox.Items.IndexOf(moduloDaLista);
+                        if (indice >= 0)
+                        {
+                            _modulosListBox.SelectedIndex = indice;
+                        }
+                    }
+                }
+                finally
+                {
+                    _repovoandoModulos = false;
+                }
             }
 
             if (_rodapeListaLabel is not null)
@@ -1765,20 +1789,50 @@ summaryTipTextLabel.AutoEllipsis = true;
         int altura = Math.Max(220, direita.ClientSize.Height - 110);
         _permissoesGrid.Bounds = new Rectangle(14, 38, largura, altura);
 
-        RoundedIconButton? salvar = direita.Controls
-            .OfType<RoundedIconButton>()
-            .FirstOrDefault(btn => btn.Text.Contains("Salvar", StringComparison.OrdinalIgnoreCase));
-        RoundedIconButton? restaurar = direita.Controls
-            .OfType<RoundedIconButton>()
-            .FirstOrDefault(btn => btn.Text.Contains("Restaurar", StringComparison.OrdinalIgnoreCase));
+        // OS BOTOES VEM DOS CAMPOS, nao de uma busca por TEXTO.
+        // Antes eram achados por btn.Text.Contains("Salvar"/"Restaurar"): bastava alguem renomear o
+        // rotulo para o layout parar de posiciona-los — em silencio, sem erro — e eles voltarem ao
+        // ponto cravado do Designer.
+        RoundedIconButton salvar = salvarPermissoesButton;
+        RoundedIconButton restaurar = restaurarButton;
 
-        if (salvar is not null && restaurar is not null)
-        {
-            int espacoBotoes = 10;
-            int botoesY = _permissoesGrid.Bottom + 10;
-            salvar.Location = new Point(14 + largura - salvar.Width, botoesY);
-            restaurar.Location = new Point(salvar.Left - espacoBotoes - restaurar.Width, botoesY);
-        }
+        // A LARGURA SAI DA MEDIDA DO TEXTO, nao dos 124/140 cravados no Designer.
+        // O RoundedIconButton desenha com EndEllipsis: largura curta nao "estoura", ela CORTA o
+        // rotulo e some com o fim da palavra. Com a fonte escalada por DPI, "Salvar Permissões" nao
+        // cabia mais nos 124 px — era o botao quebrado que o usuario viu em 30/11/2026.
+        int espacoBotoes = 10;
+        int botoesY = _permissoesGrid.Bottom + 10;
+
+        salvar.Width = LarguraParaOTexto(salvar);
+        restaurar.Width = LarguraParaOTexto(restaurar);
+
+        salvar.Location = new Point(14 + largura - salvar.Width, botoesY);
+        restaurar.Location = new Point(salvar.Left - espacoBotoes - restaurar.Width, botoesY);
+    }
+
+    /// <summary>
+    /// Largura que o rotulo do botao realmente precisa: o texto medido com a fonte VIGENTE, mais a
+    /// folga lateral e o espaco do icone quando ele existe.
+    /// <para>
+    /// A medida usa <c>TextFormatFlags.NoPadding</c> porque e com esse mesmo flag que o
+    /// <see cref="RoundedIconButton"/> desenha — medir de um jeito e pintar de outro devolve uma
+    /// largura que nao corresponde ao que aparece na tela.
+    /// </para>
+    /// </summary>
+    private static int LarguraParaOTexto(RoundedIconButton botao)
+    {
+        const int FolgaLateral = 16;
+        const int EspacoDoIcone = 14 + 16 + 6;   // margem + icone + respiro, como o controle desenha
+
+        Size medida = TextRenderer.MeasureText(
+            botao.Text,
+            botao.Font,
+            new Size(int.MaxValue, int.MaxValue),
+            TextFormatFlags.NoPadding);
+
+        int larguraDoIcone = botao.Image is null ? 0 : EspacoDoIcone;
+
+        return Math.Max(96, medida.Width + larguraDoIcone + (FolgaLateral * 2));
     }
 
     private void AjustarLayoutFiltros()
@@ -1930,24 +1984,6 @@ summaryTipTextLabel.AutoEllipsis = true;
         headerSubtitleLabel.Location = new Point(279, 29);
         headerSubtitleLabel.Size = new Size(560, 17);
         headerSubtitleLabel.Text = "Permissões e níveis de acesso / Administração do sistema";
-        sapStatusPanel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        sapStatusPanel.BorderColor = Color.FromArgb(200, 78, 10);
-        sapStatusPanel.BorderRadius = 12;
-        sapStatusPanel.Controls.Add(sapStatusDotLabel);
-        sapStatusPanel.Controls.Add(sapStatusLabel);
-        sapStatusPanel.FillColor = Color.FromArgb(200, 78, 10);
-        sapStatusPanel.Location = new Point(910, 10);
-        sapStatusPanel.Size = new Size(190, 27);
-        sapStatusDotLabel.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-        sapStatusDotLabel.ForeColor = Color.FromArgb(250, 204, 21);
-        sapStatusDotLabel.Location = new Point(11, 4);
-        sapStatusDotLabel.Size = new Size(14, 18);
-        sapStatusDotLabel.Text = "●";
-        sapStatusLabel.Font = new Font("Cascadia Code", 7F, FontStyle.Bold);
-        sapStatusLabel.ForeColor = Color.White;
-        sapStatusLabel.Location = new Point(27, 5);
-        sapStatusLabel.Size = new Size(151, 17);
-        sapStatusLabel.Text = "SAP: não configurado";
         ConfigureWindowButton(minimizeWindowLabel, "–", new Point(1218, 0), new Font("Segoe UI", 12F));
         ConfigureWindowButton(maximizeWindowLabel, "\uE922", new Point(1266, 0), new Font("Segoe MDL2 Assets", 9F));
         ConfigureWindowButton(closeWindowLabel, "\uE8BB", new Point(1314, 0), new Font("Segoe MDL2 Assets", 9F));
@@ -1980,8 +2016,20 @@ summaryTipTextLabel.AutoEllipsis = true;
         AtualizarWorkspacePermissao();
     }
 
+    /// <summary>
+    /// Verdadeiro enquanto a lista de modulos esta sendo repovoada. Restaurar a selecao dispara
+    /// <see cref="ModulosListBox_SelectedIndexChanged"/> de novo; sem esta guarda, a restauracao
+    /// reentraria no filtro e voltaria para ca.
+    /// </summary>
+    private bool _repovoandoModulos;
+
     private void ModulosListBox_SelectedIndexChanged(object? sender, EventArgs e)
     {
+        if (_repovoandoModulos)
+        {
+            return;
+        }
+
         if (_modulosListBox?.SelectedItem is string modulo && _filtroModuloComboBox is not null)
         {
             int idx = _filtroModuloComboBox.Items.IndexOf(modulo);

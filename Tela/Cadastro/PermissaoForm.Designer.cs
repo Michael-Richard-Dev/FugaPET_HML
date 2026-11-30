@@ -14,9 +14,6 @@ partial class PermissaoForm
     private PictureBox headerTitleIconPictureBox;
     private Label headerTitleLabel;
     private Label headerSubtitleLabel;
-    private RoundedPanel sapStatusPanel;
-    private Label sapStatusDotLabel;
-    private Label sapStatusLabel;
     private Label minimizeWindowLabel;
     private Label maximizeWindowLabel;
     private Label closeWindowLabel;
@@ -336,9 +333,6 @@ partial class PermissaoForm
         headerTitleIconPictureBox = new PictureBox();
         headerTitleLabel = new Label();
         headerSubtitleLabel = new Label();
-        sapStatusPanel = new RoundedPanel();
-        sapStatusDotLabel = new Label();
-        sapStatusLabel = new Label();
         minimizeWindowLabel = new Label();
         maximizeWindowLabel = new Label();
         closeWindowLabel = new Label();
@@ -401,7 +395,6 @@ partial class PermissaoForm
         ((System.ComponentModel.ISupportInitialize)companyLogoPictureBox).BeginInit();
         headerTitleIconPanel.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)headerTitleIconPictureBox).BeginInit();
-        sapStatusPanel.SuspendLayout();
         nivelAcessoInputPanel.SuspendLayout();
         usuariosInputPanel.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)profilesDataGridView).BeginInit();
@@ -1741,8 +1734,8 @@ partial class PermissaoForm
         // 
         // salvarPermissoesButton
         // 
-        salvarPermissoesButton.BackColor = Color.FromArgb(220, 38, 38);
-        salvarPermissoesButton.BorderColor = Color.FromArgb(220, 38, 38);
+        salvarPermissoesButton.BackColor = Color.FromArgb(200, 78, 10);
+        salvarPermissoesButton.BorderColor = Color.FromArgb(200, 78, 10);
         salvarPermissoesButton.BorderRadius = 6;
         salvarPermissoesButton.BorderThickness = 0;
         salvarPermissoesButton.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
@@ -1825,8 +1818,8 @@ partial class PermissaoForm
         // 
         // _pesquisarFiltrosButton
         // 
-        _pesquisarFiltrosButton.BackColor = Color.FromArgb(220, 38, 38);
-        _pesquisarFiltrosButton.BorderColor = Color.FromArgb(220, 38, 38);
+        _pesquisarFiltrosButton.BackColor = Color.FromArgb(200, 78, 10);
+        _pesquisarFiltrosButton.BorderColor = Color.FromArgb(200, 78, 10);
         _pesquisarFiltrosButton.BorderRadius = 6;
         _pesquisarFiltrosButton.BorderThickness = 0;
         _pesquisarFiltrosButton.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
@@ -1842,7 +1835,7 @@ partial class PermissaoForm
         // filtrosIconLabel
         // 
         filtrosIconLabel.Font = new Font("Segoe MDL2 Assets", 10F);
-        filtrosIconLabel.ForeColor = Color.FromArgb(220, 38, 38);
+        filtrosIconLabel.ForeColor = Color.FromArgb(200, 78, 10);
         filtrosIconLabel.Location = new Point(16, 14);
         filtrosIconLabel.Name = "filtrosIconLabel";
         filtrosIconLabel.Size = new Size(16, 16);
@@ -2354,7 +2347,6 @@ partial class PermissaoForm
         customTitleBarPanel.Controls.Add(headerTitleIconPanel);
         customTitleBarPanel.Controls.Add(headerTitleLabel);
         customTitleBarPanel.Controls.Add(headerSubtitleLabel);
-        customTitleBarPanel.Controls.Add(sapStatusPanel);
         customTitleBarPanel.Controls.Add(minimizeWindowLabel);
         customTitleBarPanel.Controls.Add(maximizeWindowLabel);
         customTitleBarPanel.Controls.Add(closeWindowLabel);
@@ -2439,46 +2431,6 @@ partial class PermissaoForm
         headerSubtitleLabel.Size = new Size(343, 17);
         headerSubtitleLabel.TabIndex = 5;
         headerSubtitleLabel.Text = "Gerencie as permissões de acesso dos perfils do sistema.";
-        // 
-        // sapStatusPanel
-        // 
-        sapStatusPanel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        sapStatusPanel.BackColor = Color.Transparent;
-        sapStatusPanel.BorderColor = Color.FromArgb(200, 78, 10);
-        sapStatusPanel.BorderRadius = 12;
-        sapStatusPanel.Controls.Add(sapStatusDotLabel);
-        sapStatusPanel.Controls.Add(sapStatusLabel);
-        sapStatusPanel.FillColor = Color.FromArgb(200, 78, 10);
-        sapStatusPanel.Location = new Point(910, 10);
-        sapStatusPanel.Name = "sapStatusPanel";
-        sapStatusPanel.ShadowBlur = 0;
-        sapStatusPanel.ShadowOffsetY = 0;
-        sapStatusPanel.Size = new Size(190, 27);
-        sapStatusPanel.TabIndex = 6;
-        // 
-        // sapStatusDotLabel
-        // 
-        sapStatusDotLabel.BackColor = Color.Transparent;
-        sapStatusDotLabel.Font = new Font("Segoe UI Symbol", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        sapStatusDotLabel.ForeColor = Color.FromArgb(250, 204, 21);
-        sapStatusDotLabel.Location = new Point(11, 4);
-        sapStatusDotLabel.Name = "sapStatusDotLabel";
-        sapStatusDotLabel.Size = new Size(14, 18);
-        sapStatusDotLabel.TabIndex = 0;
-        sapStatusDotLabel.Text = "●";
-        sapStatusDotLabel.TextAlign = ContentAlignment.MiddleCenter;
-        // 
-        // sapStatusLabel
-        // 
-        sapStatusLabel.BackColor = Color.Transparent;
-        sapStatusLabel.Font = new Font("Cascadia Code", 7.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        sapStatusLabel.ForeColor = Color.White;
-        sapStatusLabel.Location = new Point(27, 5);
-        sapStatusLabel.Name = "sapStatusLabel";
-        sapStatusLabel.Size = new Size(151, 17);
-        sapStatusLabel.TabIndex = 0;
-        sapStatusLabel.Text = "SAP: não configurado";
-        sapStatusLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // minimizeWindowLabel
         // 
@@ -2854,7 +2806,6 @@ partial class PermissaoForm
         ((System.ComponentModel.ISupportInitialize)companyLogoPictureBox).EndInit();
         headerTitleIconPanel.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)headerTitleIconPictureBox).EndInit();
-        sapStatusPanel.ResumeLayout(false);
         nivelAcessoInputPanel.ResumeLayout(false);
         usuariosInputPanel.ResumeLayout(false);
         usuariosInputPanel.PerformLayout();

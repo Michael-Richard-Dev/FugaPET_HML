@@ -112,15 +112,22 @@ public class RoundedIconButton : Control
             pevent.Graphics.DrawImage(Image, imageBounds);
         }
 
-        int textLeft = Image is null ? 0 : iconLeft + iconSize + 6;
+        // SEM ICONE, O TEXTO ERA DESENHADO A PARTIR DE x=0 — colado na borda esquerda, com folga so
+        // do lado direito. Era o que deixava "Restaurar Padrões" e "Salvar Permissões" tortos na tela
+        // de Permissao (visto na foto do usuario em 30/11/2026). Botao sem icone centraliza o texto;
+        // com icone, o texto segue a esquerda, ao lado dele, exatamente como antes.
+        bool temIcone = Image is not null;
+        int textLeft = temIcone ? iconLeft + iconSize + 6 : 8;
         Rectangle textBounds = new(textLeft, 0, Math.Max(1, Width - textLeft - 8), Height);
+
+        TextFormatFlags alinhamento = temIcone ? TextFormatFlags.Left : TextFormatFlags.HorizontalCenter;
         TextRenderer.DrawText(
             pevent.Graphics,
             Text,
             Font,
             textBounds,
             ForeColor,
-            TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
+            alinhamento | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
     }
 
     protected override void OnMouseEnter(EventArgs e)
