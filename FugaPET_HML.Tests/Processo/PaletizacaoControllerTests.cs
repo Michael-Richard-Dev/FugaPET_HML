@@ -96,6 +96,42 @@ public sealed class PaletizacaoControllerTests
     public void MontarPaletePorSelecao_SemCaixas_Rejeita()
         => Assert.Throws<InvalidOperationException>(() => Controller().MontarPaletePorSelecao([], [], "PALLET01"));
 
+    [Fact] // QAS110 27/11/2026: numero_caixa reinicia por OP — 7 e 8 existiam nas duas OPs do palete.
+    public void MontarPaletePorSelecao_MesmoNumeroCaixaEmOpsDiferentes_Aceita()
+    {
+        ProdutoAcabadoPalete palete = Controller().MontarPaletePorSelecao(
+            [Caixa(7, 122, op: "1000452", hu: "300000758"), Caixa(7, 130, op: "1000453", hu: "300000760")],
+            [],
+            "PALLET01");
+
+        Assert.Equal(2, palete.Caixas.Count);
+        Assert.Equal("PLT-MULTIOP-0007-0007", palete.CodigoPaleteLocal);
+    }
+
+    [Fact] // a MESMA caixa duas vezes continua sendo duplicidade
+    public void MontarPaletePorSelecao_MesmaCaixaRepetida_Rejeita()
+    {
+        InvalidOperationException ex = Assert.Throws<InvalidOperationException>(() =>
+            Controller().MontarPaletePorSelecao(
+                [Caixa(7, 122, op: "1000452", hu: "300000758"), Caixa(7, 122, op: "1000452", hu: "300000758")],
+                [],
+                "PALLET01"));
+
+        Assert.Contains("duplicada", ex.Message, StringComparison.Ordinal);
+    }
+
+    [Fact] // duas caixas distintas nao podem carregar a MESMA HU SAP
+    public void MontarPaletePorSelecao_HuRepetidaEmCaixasDistintas_Rejeita()
+    {
+        InvalidOperationException ex = Assert.Throws<InvalidOperationException>(() =>
+            Controller().MontarPaletePorSelecao(
+                [Caixa(7, 122, op: "1000452", hu: "300000758"), Caixa(7, 130, op: "1000453", hu: "300000758")],
+                [],
+                "PALLET01"));
+
+        Assert.Contains("duplicada", ex.Message, StringComparison.Ordinal);
+    }
+
     [Fact] // leitura por HU (manual) com lista vazia ⇒ fail-closed, sem abrir conexão
     public async Task ListarPorHandlingUnits_Vazio_FailClosed_SemConexao()
     {

@@ -35,9 +35,25 @@ public static class ProdutoAcabadoPaleteLocalValidador
             return ResultadoPaleteLocal.Falha("Nenhuma caixa selecionada para o palete.");
         }
 
-        // Sem caixa duplicada na seleção (por código) e sem NumeroCaixa duplicado.
-        if (selecionadas.Select(c => c.CodigoProdutoAcabadoCaixa).Distinct().Count() != selecionadas.Count
-            || selecionadas.Select(c => c.NumeroCaixa).Distinct().Count() != selecionadas.Count)
+        // Sem caixa duplicada na seleção. A identidade da caixa é o código persistido e a HU SAP; o
+        // NumeroCaixa REINICIA a cada OP, então só é único DENTRO de uma OP e tem de ser comparado junto
+        // com ela. Medido no QAS110 em 27/11/2026: a OP 1000452 tinha as caixas 7 e 8 e a OP 1000453
+        // também — comparar o NumeroCaixa sozinho reprovava, como "caixa duplicada", um palete multi-OP
+        // legítimo (a Paletização 047 permite misturar OPs de propósito).
+        long[] codigos = selecionadas
+            .Where(c => c.CodigoProdutoAcabadoCaixa is not null)
+            .Select(c => c.CodigoProdutoAcabadoCaixa!.Value)
+            .ToArray();
+        string[] hus = selecionadas
+            .Select(c => (c.HandlingUnitExternalId ?? string.Empty).Trim())
+            .Where(hu => hu.Length > 0)
+            .ToArray();
+        if (codigos.Distinct().Count() != codigos.Length
+            || hus.Distinct(StringComparer.OrdinalIgnoreCase).Count() != hus.Length
+            || selecionadas
+                .Select(c => ((c.NumeroOrdemProducao ?? string.Empty).Trim(), c.NumeroCaixa))
+                .Distinct()
+                .Count() != selecionadas.Count)
         {
             return ResultadoPaleteLocal.Falha("Caixa duplicada na seleção do palete.");
         }
