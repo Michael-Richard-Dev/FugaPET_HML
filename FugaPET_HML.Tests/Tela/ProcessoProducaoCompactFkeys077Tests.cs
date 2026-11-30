@@ -13,8 +13,8 @@ public sealed class ProcessoProducaoCompactFkeys077Tests
         // tela — quem as chama e o Controle de Apontamentos, ja com a OP do contexto. Os cinco que
         // ficaram ocupam F1..F5 SEM LACUNA, que e a regra do GATE 077 desde a primeira remocao.
         { "entradaProdutoCard", "F1", new Point(28, 70) },
-        { "processoProdutoAcabadoCard", "F2", new Point(284, 70) },
-        { "controleApontamentosCard", "F3", new Point(540, 70) },
+        { "controleApontamentosCard", "F2", new Point(284, 70) },
+        { "processoProdutoAcabadoCard", "F3", new Point(540, 70) },
         { "paletizacaoCard", "F4", new Point(796, 70) }
     };
 
@@ -50,8 +50,8 @@ public sealed class ProcessoProducaoCompactFkeys077Tests
 
     [Theory]
     [InlineData("F1", "OpenProcessoEntradaProdutoAsync()")]
-    [InlineData("F2", "OpenProcessoProdutoAcabadoAsync()")]
-    [InlineData("F3", "OpenControleApontamentosAsync()")]
+    [InlineData("F2", "OpenControleApontamentosAsync()")]
+    [InlineData("F3", "OpenProcessoProdutoAcabadoAsync()")]
     [InlineData("F4", "OpenPaletizacaoAsync()")]
     public void AtalhoReal_AbreModuloCorrespondente(string tecla, string chamada)
     {

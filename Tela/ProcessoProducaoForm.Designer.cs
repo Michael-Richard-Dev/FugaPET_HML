@@ -220,7 +220,7 @@ partial class ProcessoProducaoForm
         processShortcutLabel.Name = "processShortcutLabel";
         processShortcutLabel.Size = new Size(38, 28);
         processShortcutLabel.TabIndex = 4;
-        processShortcutLabel.Text = "F2";
+        processShortcutLabel.Text = "F3";
         processShortcutLabel.TextAlign = ContentAlignment.MiddleCenter;
         // 
         // processArrowLabel
@@ -332,7 +332,7 @@ partial class ProcessoProducaoForm
         apontamentosShortcutLabel.Name = "apontamentosShortcutLabel";
         apontamentosShortcutLabel.Size = new Size(38, 28);
         apontamentosShortcutLabel.TabIndex = 4;
-        apontamentosShortcutLabel.Text = "F3";
+        apontamentosShortcutLabel.Text = "F2";
         apontamentosShortcutLabel.TextAlign = ContentAlignment.MiddleCenter;
         //
         // apontamentosArrowLabel

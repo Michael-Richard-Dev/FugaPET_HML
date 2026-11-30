@@ -80,8 +80,8 @@ public partial class ProcessoProducaoForm : UserControl
         [
             entradaProdutoCard,
             entradaQuimicosCard,
-            processoProdutoAcabadoCard,
             controleApontamentosCard,
+            processoProdutoAcabadoCard,
             paletizacaoCard!
         ];
 

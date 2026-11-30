@@ -1486,7 +1486,7 @@ public partial class PainelInicialForm : Form
                 return;
             }
 
-            await OpenProcessoProdutoAcabadoAsync();
+            await OpenControleApontamentosAsync();
             e.Handled = true;
         }
 
@@ -1498,7 +1498,7 @@ public partial class PainelInicialForm : Form
                 return;
             }
 
-            await OpenControleApontamentosAsync();
+            await OpenProcessoProdutoAcabadoAsync();
             e.Handled = true;
         }
         if (e.KeyCode == Keys.F4 && _currentContentView == _processoProducaoForm)

@@ -298,8 +298,8 @@ public sealed class EntradaSeparacaoModo241Tests
 
         // 30/11/2026: Consumo (MP e Quimicos) e Semi-Acabado sairam desta tela — quem os chama e o
         // Controle de Apontamentos. Os cinco que ficaram ocupam F1..F5 sem lacuna (GATE 077).
-        Assert.Contains("processShortcutLabel.Text = \"F2\"", designer, StringComparison.Ordinal);
-        Assert.Contains("apontamentosShortcutLabel.Text = \"F3\"", designer, StringComparison.Ordinal);
+        Assert.Contains("processShortcutLabel.Text = \"F3\"", designer, StringComparison.Ordinal);
+        Assert.Contains("apontamentosShortcutLabel.Text = \"F2\"", designer, StringComparison.Ordinal);
 
         Assert.Contains("EntradaMateriaPrimaRequested", form, StringComparison.Ordinal);
     }
@@ -319,8 +319,8 @@ public sealed class EntradaSeparacaoModo241Tests
 
         // TEST_12: F1 abre a porta única (default = RecebimentoMercadoria).
         AssertAtalhoProcesso(painel, "F1", "OpenProcessoEntradaProdutoAsync()");
-        AssertAtalhoProcesso(painel, "F2", "OpenProcessoProdutoAcabadoAsync()");
-        AssertAtalhoProcesso(painel, "F3", "OpenControleApontamentosAsync()");
+        AssertAtalhoProcesso(painel, "F2", "OpenControleApontamentosAsync()");
+        AssertAtalhoProcesso(painel, "F3", "OpenProcessoProdutoAcabadoAsync()");
     }
 
     // ---- Ajuste 6/9/12/14: controller classifica/filtra/bloqueia sem quebrar 23.1/payload ----
