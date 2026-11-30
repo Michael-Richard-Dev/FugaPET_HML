@@ -51,6 +51,11 @@ public partial class ProcessoControleApontamentosForm : Form
 
         InitializeComponent();
         IconeJanelaHelper.AplicarIconePadrao(this);
+
+        // 30/11/2026: a tela exibia o branding antigo Fuga Couros no cabecalho. A troca pelo logo
+        // FugaPET branco ja vive num lugar so desde o GATE 127A; o que faltava aqui era CHAMAR.
+        Comum.IdentidadeVisualFugaPet.AplicarNoCabecalho(
+            companyLogoPictureBox, headerDividerLabel);
         ConfigurarCamposContexto();
         ConfigurarGridOperacoes();
         ConfigurarEventos();

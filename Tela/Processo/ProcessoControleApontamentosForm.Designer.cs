@@ -204,7 +204,7 @@ partial class ProcessoControleApontamentosForm
         // companyLogoPictureBox
         //
         companyLogoPictureBox.BackColor = Color.Transparent;
-        companyLogoPictureBox.Image = global::FugaPET_HML.Properties.Resources.fuga_2026_logo;
+        companyLogoPictureBox.Image = (Image)resources.GetObject("companyLogoPictureBox.Image");
         companyLogoPictureBox.Location = new Point(60, 5);
         companyLogoPictureBox.Name = "companyLogoPictureBox";
         companyLogoPictureBox.Size = new Size(128, 43);
@@ -233,7 +233,7 @@ partial class ProcessoControleApontamentosForm
         //
         headerTitleIconPictureBox.BackColor = Color.Transparent;
         headerTitleIconPictureBox.Dock = DockStyle.Fill;
-        headerTitleIconPictureBox.Image = global::FugaPET_HML.Properties.Resources.production_title_icon;
+        headerTitleIconPictureBox.Image = global::FugaPET_HML.Properties.Resources.clipboard_white;
         headerTitleIconPictureBox.Name = "headerTitleIconPictureBox";
         headerTitleIconPictureBox.Size = new Size(29, 29);
         headerTitleIconPictureBox.SizeMode = PictureBoxSizeMode.Zoom;

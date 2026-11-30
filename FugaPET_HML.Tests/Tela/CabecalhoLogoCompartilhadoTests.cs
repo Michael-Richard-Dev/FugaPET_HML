@@ -1,77 +1,97 @@
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Windows.Forms;
+using FugaPET_HML.Tela.Comum;
 
 namespace FugaPET_HML.Tests.Tela;
 
 /// <summary>
-/// 30/11/2026, relatado pelo usuário na tela de Controle de Apontamentos: "o cabeçalho não está no
-/// padrão com logos".
+/// 30/11/2026, relatado pelo usuário: "segue print da tela de cadastro de setor, quero nesse
+/// padrão, a nossa ficou bem diferente... o cabeçalho deveria ser padrão nas nossas telas, não sei
+/// porque eles mudam".
 /// <para>
-/// CAUSA: cada tela guardava a SUA PRÓPRIA cópia do logo e do ícone do título, embutida no .resx.
-/// A do Apontamentos era antiga — trazia a marca FUGA COUROS, e não a do FugaPET que o resto do
-/// sistema usa. Nenhuma linha de código estava errada; o que estava errado era haver cópia.
+/// CAUSA: o padrão JÁ EXISTE num lugar só desde o GATE 127A — <see cref="IdentidadeVisualFugaPet"/>
+/// troca o branding antigo Fuga Couros pelo logo FugaPET branco e leva o divisor a branco. As telas
+/// de cadastro o chamam; a de Controle de Apontamentos nunca chamou, e por isso exibia a marca
+/// antiga. Não faltava um recurso novo: faltava a chamada.
 /// </para>
 /// <para>
-/// A correção aponta as duas imagens para o recurso COMPARTILHADO, como o Produto Acabado já fazia.
-/// O teste compara os BYTES da imagem que o controle carrega com os do recurso: dizer que a linha
-/// cita Properties.Resources provaria que o fonte mudou, não que a tela mostra o logo certo.
+/// O ícone do título é outra coisa: é o assunto da tela, um por tela. O que o padrão exige dele é a
+/// VERSÃO BRANCA, que é como o Setor mostra o seu — e o do Apontamentos vinha na versão vermelha.
 /// </para>
 /// </summary>
 public sealed class CabecalhoLogoCompartilhadoTests
 {
-    [Fact]
-    public void Apontamentos_UsaOLogoCompartilhado()
-        => Assert.Equal(
-            Bytes(FugaPET_HML.Properties.Resources.fuga_2026_logo),
-            Bytes(ImagemDoCabecalho("companyLogoPictureBox")));
-
-    [Fact]
-    public void Apontamentos_UsaOIconeDeTituloCompartilhado()
-        => Assert.Equal(
-            Bytes(FugaPET_HML.Properties.Resources.production_title_icon),
-            Bytes(ImagemDoCabecalho("headerTitleIconPictureBox")));
-
     /// <summary>
-    /// O Produto Acabado é a referência: se ELE mudar de recurso, as duas telas deixam de combinar
-    /// e esta cobrança deixa de significar o que promete.
+    /// A prova é no CONTROLE, não no fonte: o helper carimba a Tag justamente para que dê para
+    /// medir que o logo trocado é o dele. Auditar a chamada diria que a linha existe, não que o
+    /// cabeçalho mudou.
     /// </summary>
     [Fact]
-    public void ProdutoAcabado_ContinuaSendoAReferencia()
+    public void Apontamentos_RecebeAIdentidadeFugaPetNoLogo()
     {
-        string designer = File.ReadAllText(Path.Combine(
-            RaizProjeto(), "Tela", "Processo", "ProcessoProdutoAcabadoForm.Designer.cs"));
+        using FugaPET_HML.Tela.Processo.ProcessoControleApontamentosForm form = new();
+        PictureBox logo = Caixa(form, "companyLogoPictureBox");
 
-        Assert.Contains(
-            "companyLogoPictureBox.Image = global::FugaPET_HML.Properties.Resources.fuga_2026_logo;",
-            designer,
-            StringComparison.Ordinal);
-        Assert.Contains(
-            "headerTitleIconPictureBox.Image = global::FugaPET_HML.Properties.Resources.production_title_icon;",
-            designer,
-            StringComparison.Ordinal);
+        Assert.Equal(IdentidadeVisualFugaPet.TagLogo, logo.Tag);
+    }
+
+    /// <summary>E mostra o MESMO logo que a tela de Setor, que o usuário apontou como referência.</summary>
+    [Fact]
+    public void Apontamentos_MostraOMesmoLogoQueOSetor()
+    {
+        using FugaPET_HML.Tela.Cadastro.SetorForm setor = new();
+        using FugaPET_HML.Tela.Processo.ProcessoControleApontamentosForm apontamentos = new();
+
+        Assert.Equal(
+            Bytes(Caixa(setor, "companyLogoPictureBox").Image!),
+            Bytes(Caixa(apontamentos, "companyLogoPictureBox").Image!));
+    }
+
+    /// <summary>O divisor também é do padrão: branco, como nas telas de cadastro.</summary>
+    [Fact]
+    public void Apontamentos_TemODivisorBrancoComoOSetor()
+    {
+        using FugaPET_HML.Tela.Cadastro.SetorForm setor = new();
+        using FugaPET_HML.Tela.Processo.ProcessoControleApontamentosForm apontamentos = new();
+
+        Assert.Equal(
+            Rotulo(setor, "headerDividerLabel").BackColor.ToArgb(),
+            Rotulo(apontamentos, "headerDividerLabel").BackColor.ToArgb());
     }
 
     /// <summary>
-    /// E a cópia privada do Apontamentos não pode voltar: enquanto o .resx dele mandar no cabeçalho,
-    /// basta alguém reabrir a tela no Designer para a marca antiga reaparecer.
+    /// O ícone do título passa a ser a versão BRANCA. A vermelha (production_title_icon) é a dos
+    /// cartões, e era ela que aparecia como um quadrado vermelho no meio de um cabeçalho laranja.
     /// </summary>
     [Fact]
-    public void Apontamentos_NaoBuscaMaisAsImagensDoProprioResx()
+    public void Apontamentos_UsaOIconeDeTituloBranco()
+    {
+        using FugaPET_HML.Tela.Processo.ProcessoControleApontamentosForm form = new();
+
+        Assert.Equal(
+            Bytes(FugaPET_HML.Properties.Resources.clipboard_white),
+            Bytes(Caixa(form, "headerTitleIconPictureBox").Image!));
+    }
+
+    /// <summary>
+    /// A cópia privada do ícone não pode voltar: enquanto o .resx da tela mandar nele, basta alguém
+    /// reabrir a tela no Designer para o vermelho reaparecer.
+    /// </summary>
+    [Fact]
+    public void Apontamentos_NaoBuscaMaisOIconeDoProprioResx()
     {
         string designer = File.ReadAllText(Path.Combine(
             RaizProjeto(), "Tela", "Processo", "ProcessoControleApontamentosForm.Designer.cs"));
 
-        Assert.DoesNotContain("resources.GetObject(\"companyLogoPictureBox.Image\")", designer, StringComparison.Ordinal);
         Assert.DoesNotContain("resources.GetObject(\"headerTitleIconPictureBox.Image\")", designer, StringComparison.Ordinal);
     }
 
-    private static Image ImagemDoCabecalho(string nome)
-    {
-        using FugaPET_HML.Tela.Processo.ProcessoControleApontamentosForm form = new();
+    private static PictureBox Caixa(Control raiz, string nome)
+        => Varrer(raiz).OfType<PictureBox>().Single(p => p.Name == nome);
 
-        return Varrer(form).OfType<PictureBox>().Single(p => p.Name == nome).Image!;
-    }
+    private static Label Rotulo(Control raiz, string nome)
+        => Varrer(raiz).OfType<Label>().Single(l => l.Name == nome);
 
     private static byte[] Bytes(Image imagem)
     {
