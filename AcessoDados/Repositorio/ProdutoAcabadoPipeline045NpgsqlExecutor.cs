@@ -127,6 +127,12 @@ public sealed class ProdutoAcabadoPipeline045NpgsqlExecutor : IProdutoAcabadoPip
         // uso operacional — nada de dados técnicos de request/resposta, tokens ou recovery. Filtro por OP ($1) e
         // terminal opcional ($2). Ordenação determinística (não depende da ordem natural do PostgreSQL). Schema
         // resolvido pelo SearchPath (sem hardcode de schema).
+        //
+        // 30/11/2026: a OP seleciona o PALETE (EXISTS), não recorta os itens dele. Antes o filtro estava na
+        // linha da caixa, e um palete multi-OP voltava PELA METADE: medido no QAS110, o palete 4 tinha 7
+        // caixas da OP 1000452 e 3 da 1000453, e a releitura pós-confirmação o exibia com 7. O envio ao SAP
+        // levou as 10 (o pedido gravado prova), mas quem olhasse a tela depois contaria errado. A Paletização
+        // 047 permite misturar OPs de proposito — ver [[numero_caixa reinicia por OP]], mesma familia de erro.
         const string sql = """
             SELECT
                 h.codigo_hu_palete, h.material_embalagem, h.centro, h.deposito,
@@ -138,8 +144,13 @@ public sealed class ProdutoAcabadoPipeline045NpgsqlExecutor : IProdutoAcabadoPip
             FROM vw_pa_045_palete_estado_runtime h
             JOIN hu_palete_item i ON i.codigo_hu_palete = h.codigo_hu_palete
             JOIN hu_caixa c ON c.codigo_hu_caixa = i.codigo_hu_caixa
-            WHERE c.numero_ordem_producao = $1
-              AND ($2::text IS NULL OR h.terminal = $2)
+            WHERE ($2::text IS NULL OR h.terminal = $2)
+              AND EXISTS (
+                  SELECT 1
+                  FROM hu_palete_item i2
+                  JOIN hu_caixa c2 ON c2.codigo_hu_caixa = i2.codigo_hu_caixa
+                  WHERE i2.codigo_hu_palete = h.codigo_hu_palete
+                    AND c2.numero_ordem_producao = $1)
             ORDER BY h.codigo_hu_palete, i.ordem_item
             """;
 
