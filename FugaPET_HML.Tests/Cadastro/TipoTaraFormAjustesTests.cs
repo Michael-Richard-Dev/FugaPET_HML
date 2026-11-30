@@ -219,7 +219,7 @@ public sealed class TipoTaraFormAjustesTests
         string botoes = ExtrairMetodo(form, "private void AtualizarBotoesAcao");
         Assert.Contains("\"Inativar Tipo", botoes, StringComparison.Ordinal);
         Assert.Contains("\"Reativar Tipo", botoes, StringComparison.Ordinal);
-        Assert.Contains("Color.FromArgb(229, 27, 43)", botoes, StringComparison.Ordinal); // vermelho inativar
+        Assert.Contains("Color.FromArgb(200, 78, 10)", botoes, StringComparison.Ordinal); // reskin: era (229, 27, 43)
         Assert.Contains("Color.FromArgb(22, 163, 74)", botoes, StringComparison.Ordinal); // verde reativar
         // não depende de texto setado em PreencherCamposTipoTaraPorLinha.
         string preencher = ExtrairMetodo(form, "private void PreencherCamposTipoTaraPorLinha");

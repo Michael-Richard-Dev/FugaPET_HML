@@ -92,7 +92,7 @@ public sealed class TaraFormAjustesTests
         string botoes = ExtrairMetodo(form, "private void AtualizarBotoesAcao");
         Assert.Contains("\"Inativar Tara", botoes, StringComparison.Ordinal);
         Assert.Contains("\"Reativar Tara", botoes, StringComparison.Ordinal);
-        Assert.Contains("Color.FromArgb(229, 27, 43)", botoes, StringComparison.Ordinal);
+        Assert.Contains("Color.FromArgb(200, 78, 10)", botoes, StringComparison.Ordinal); // reskin: era (229, 27, 43)
         Assert.Contains("Color.FromArgb(22, 163, 74)", botoes, StringComparison.Ordinal);
         Assert.Contains("bool habilitar = !_operacaoEmAndamento", botoes, StringComparison.Ordinal);
     }
