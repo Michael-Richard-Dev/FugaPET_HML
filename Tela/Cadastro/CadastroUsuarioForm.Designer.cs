@@ -1866,7 +1866,7 @@ partial class CadastroUsuarioForm
         salvarButton.Name = "salvarButton";
         salvarButton.Size = new Size(286, 28);
         salvarButton.TabIndex = 3;
-        salvarButton.Text = "Salvar Usuário            F5";
+        salvarButton.Text = "Salvar Usuário (F5)";
         salvarButton.UseVisualStyleBackColor = false;
         // 
         // novoButton
@@ -1880,7 +1880,7 @@ partial class CadastroUsuarioForm
         novoButton.Name = "novoButton";
         novoButton.Size = new Size(286, 28);
         novoButton.TabIndex = 4;
-        novoButton.Text = "Novo Usuário             F6";
+        novoButton.Text = "Novo Usuário (F6)";
         novoButton.UseVisualStyleBackColor = false;
         // 
         // excluirButton
@@ -1894,7 +1894,7 @@ partial class CadastroUsuarioForm
         excluirButton.Name = "excluirButton";
         excluirButton.Size = new Size(286, 28);
         excluirButton.TabIndex = 5;
-        excluirButton.Text = "Excluir Usuário            F8";
+        excluirButton.Text = "Excluir Usuário (F8)";
         excluirButton.UseVisualStyleBackColor = false;
         // 
         // footerBar

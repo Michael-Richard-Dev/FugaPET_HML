@@ -187,9 +187,12 @@ public partial class CadastroUsuarioForm : Form
         maximizeWindowLabel.Click += (_, _) => ToggleWindowState();
         closeWindowLabel.Click += (_, _) => Close();
 
-        ConfigureTitleButtonHover(minimizeWindowLabel, Color.FromArgb(36, 46, 61));
-        ConfigureTitleButtonHover(maximizeWindowLabel, Color.FromArgb(36, 46, 61));
-        ConfigureTitleButtonHover(closeWindowLabel, Color.FromArgb(200, 78, 10));
+        // 30/11/2026: esta tela tinha copia PROPRIA do realce, com a cor cravada (36,46,61) — um
+        // cinza quase preto, de antes do cabecalho virar laranja. Na tela o minimizar e o maximizar
+        // acendiam PRETO sobre o cabecalho laranja. Agora usa o helper, que deriva o realce da cor
+        // do proprio cabecalho, como as demais telas de cadastro ja fazem.
+        Comum.BarraDeTituloHelper.AplicarRealceDosBotoes(
+            customTitleBarPanel, minimizeWindowLabel, maximizeWindowLabel, closeWindowLabel);
 
         voltarButton.Click += (_, _) => ReturnToCadastroModules();
         limparButton.Click += (_, _) =>
@@ -237,14 +240,6 @@ public partial class CadastroUsuarioForm : Form
         minimizeWindowLabel.BringToFront();
         maximizeWindowLabel.BringToFront();
         closeWindowLabel.BringToFront();
-    }
-
-    private static void ConfigureTitleButtonHover(Label button, Color hoverColor)
-    {
-        Color normalColor = button.BackColor;
-
-        button.MouseEnter += (_, _) => button.BackColor = hoverColor;
-        button.MouseLeave += (_, _) => button.BackColor = normalColor;
     }
 
     private void ConfigureFooterDate()
@@ -471,11 +466,45 @@ public partial class CadastroUsuarioForm : Form
         }
     }
 
+    /// <summary>
+    /// Atalhos de teclado: F5 Salvar, F6 Novo, F8 Excluir — so com o botao visivel e habilitado,
+    /// como nas demais telas de cadastro.
+    /// <para>
+    /// 30/11/2026: os botoes ANUNCIAVAM F6 e F8 e a tela nao tratava tecla nenhuma — nao havia
+    /// ProcessCmdKey aqui, enquanto Setor, Cargo e as irmas ja tinham o seu. O rotulo prometia um
+    /// atalho que nao existia. Ou o rotulo saia, ou a tecla passava a funcionar; esta e a segunda,
+    /// que e o que as outras telas fazem.
+    /// </para>
+    /// </summary>
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        switch (keyData)
+        {
+            case Keys.F5 when salvarButton.Visible && salvarButton.Enabled:
+                salvarButton.PerformClick();
+                return true;
+            case Keys.F6 when novoButton.Visible && novoButton.Enabled:
+                novoButton.PerformClick();
+                return true;
+            case Keys.F8 when excluirButton.Visible && excluirButton.Enabled:
+                excluirButton.PerformClick();
+                return true;
+        }
+
+        return base.ProcessCmdKey(ref msg, keyData);
+    }
+
     // Rotulo do botao salvar reflete o modo (novo x edicao) e mostra/esconde "Alterar Senha".
     private void AtualizarRotuloSalvar()
     {
         bool edicao = _idUsuarioAtual > 0;
-        salvarButton.Text = edicao ? "Salvar Alterações" : "Salvar Usuário";
+
+        // A TECLA VAI ENTRE PARENTESES, nao empurrada por espacos.
+        // O padrao antigo ("Salvar Usuário            F5") foi feito para botoes LARGOS e empilhados
+        // no cartao de resumo. Desde que as acoes viraram uma faixa lado a lado, o botao ficou estreito
+        // e aquela fileira de espacos quebrava o texto em duas linhas — era o "Novo Usuário / F6" que
+        // voce viu. Entre parenteses cabe numa linha so, e e o mesmo formato das telas de Tolerancia.
+        salvarButton.Text = edicao ? "Salvar Alterações (F5)" : "Salvar Usuário (F5)";
         if (_alterarSenhaButton is not null)
         {
             _alterarSenhaButton.Visible = edicao;
@@ -750,6 +779,11 @@ public partial class CadastroUsuarioForm : Form
             Label cargo = ClonarRotulo(profileRow1CargoLabel, $"profileRow{indice + 1}CargoLabel");
             Label status = ClonarRotulo(profileRow1StatusLabel, $"profileRow{indice + 1}StatusLabel");
 
+            // O rotulo da situacao mora DENTRO da pilula, que pinta pelo FillColor. No Designer ele e
+            // explicitamente transparente, e aqui vale o mesmo: se um dia a pilula ganhar BackColor
+            // proprio, o texto nao pode sair dentro de uma caixa por cima dela.
+            status.BackColor = Color.Transparent;
+
             // O SELO E UM RoundedPanel, e a cor dele vem do FillColor — nao do BackColor. Clonar como
             // Panel comum copiava um BackColor Transparent e a linha saia SEM selo nenhum: medido na
             // foto do usuario em 26/11/2026, as quatro primeiras linhas tinham a pilula e da quinta em
@@ -812,6 +846,21 @@ public partial class CadastroUsuarioForm : Form
         texto.Text = ativa ? "Ativo" : "Inativo";
     }
 
+    /// <summary>
+    /// Clona um rotulo da linha de exemplo do Designer.
+    /// <para>
+    /// NAO COPIA O BackColor, e isso e o ponto. Em Label o fundo e propriedade AMBIENTE: enquanto
+    /// ninguem atribui, ele acompanha o pai. Ler <c>modelo.BackColor</c> devolve a cor que o pai
+    /// tinha NAQUELE instante (branco) e atribui-la ao clone CRAVA o branco para sempre.
+    /// </para>
+    /// <para>
+    /// Defeito visto na foto do usuario em 30/11/2026: as quatro primeiras linhas vem do Designer e
+    /// acendiam inteiras ao serem selecionadas; da QUINTA em diante — as clonadas — o fundo rosa da
+    /// selecao aparecia so nas bordas, e Login e Cargo ficavam dentro de retangulos brancos, como se
+    /// a linha estivesse quebrada. Sem a atribuicao, o clone herda do painel da linha e acompanha a
+    /// selecao igual as de cima.
+    /// </para>
+    /// </summary>
     private static Label ClonarRotulo(Label modelo, string nome) => new()
     {
         Name = nome,
@@ -819,7 +868,6 @@ public partial class CadastroUsuarioForm : Form
         AutoSize = modelo.AutoSize,
         Font = modelo.Font,
         ForeColor = modelo.ForeColor,
-        BackColor = modelo.BackColor,
         Location = modelo.Location,
         Size = modelo.Size,
         TextAlign = modelo.TextAlign
