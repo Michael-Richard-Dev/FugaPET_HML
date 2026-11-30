@@ -169,7 +169,7 @@ public partial class ProcessoProducaoForm : UserControl
         {
             BackColor = Color.Transparent,
             Cursor = Cursors.Hand,
-            Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0),
+            Font = new Font("Segoe UI", 9.25F, FontStyle.Regular, GraphicsUnit.Point, 0),
             ForeColor = Color.FromArgb(71, 85, 105),
             Location = new Point(20, 156),
             Size = new Size(175, 46),
@@ -180,7 +180,7 @@ public partial class ProcessoProducaoForm : UserControl
         {
             BackColor = Color.FromArgb(220, 252, 231),
             Cursor = Cursors.Hand,
-            Font = new Font("Segoe UI", 8F, FontStyle.Bold, GraphicsUnit.Point, 0),
+            Font = new Font("Segoe UI", 8.5F, FontStyle.Bold, GraphicsUnit.Point, 0),
             ForeColor = Color.FromArgb(22, 163, 74),
             Location = new Point(20, 214),
             Size = new Size(82, 28),
@@ -191,7 +191,7 @@ public partial class ProcessoProducaoForm : UserControl
         {
             BackColor = Color.FromArgb(241, 245, 249),
             Cursor = Cursors.Hand,
-            Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0),
+            Font = new Font("Segoe UI", 8.5F, FontStyle.Bold, GraphicsUnit.Point, 0),
             ForeColor = Color.FromArgb(30, 41, 59),
             Location = new Point(110, 214),
             Size = new Size(38, 28),
@@ -202,7 +202,7 @@ public partial class ProcessoProducaoForm : UserControl
         {
             BackColor = Color.Transparent,
             Cursor = Cursors.Hand,
-            Font = new Font("Segoe UI", 16F, FontStyle.Regular, GraphicsUnit.Point, 0),
+            Font = new Font("Segoe UI", 21F, FontStyle.Regular, GraphicsUnit.Point, 0),
             ForeColor = Comum.CartoesDeModulo.LaranjaEscuro,
             Location = new Point(190, 207),
             Size = new Size(32, 36),

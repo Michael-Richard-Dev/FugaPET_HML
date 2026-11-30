@@ -100,7 +100,7 @@ partial class SegurancaForm
         // sectionTitleLabel
         // 
         sectionTitleLabel.AutoSize = true;
-        sectionTitleLabel.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+        sectionTitleLabel.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
         sectionTitleLabel.ForeColor = Color.FromArgb(17, 24, 39);
         sectionTitleLabel.Location = new Point(28, 24);
         sectionTitleLabel.Name = "sectionTitleLabel";
