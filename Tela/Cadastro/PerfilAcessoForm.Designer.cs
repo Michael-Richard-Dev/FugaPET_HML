@@ -14,9 +14,6 @@ partial class PerfilAcessoForm
     private PictureBox headerTitleIconPictureBox;
     private Label headerTitleLabel;
     private Label headerSubtitleLabel;
-    private RoundedPanel sapStatusPanel;
-    private Label sapStatusDotLabel;
-    private Label sapStatusLabel;
     private Label minimizeWindowLabel;
     private Label maximizeWindowLabel;
     private Label closeWindowLabel;
@@ -221,9 +218,6 @@ partial class PerfilAcessoForm
         headerTitleIconPictureBox = new PictureBox();
         headerTitleLabel = new Label();
         headerSubtitleLabel = new Label();
-        sapStatusPanel = new RoundedPanel();
-        sapStatusDotLabel = new Label();
-        sapStatusLabel = new Label();
         minimizeWindowLabel = new Label();
         maximizeWindowLabel = new Label();
         closeWindowLabel = new Label();
@@ -273,7 +267,6 @@ partial class PerfilAcessoForm
         ((System.ComponentModel.ISupportInitialize)companyLogoPictureBox).BeginInit();
         headerTitleIconPanel.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)headerTitleIconPictureBox).BeginInit();
-        sapStatusPanel.SuspendLayout();
         nivelAcessoInputPanel.SuspendLayout();
         usuariosInputPanel.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)profilesDataGridView).BeginInit();
@@ -932,7 +925,7 @@ partial class PerfilAcessoForm
         salvarButton.Name = "salvarButton";
         salvarButton.Size = new Size(280, 28);
         salvarButton.TabIndex = 20;
-        salvarButton.Text = "Salvar Perfil                 F5";
+        salvarButton.Text = "Salvar Perfil (F5)";
         salvarButton.UseVisualStyleBackColor = false;
         // 
         // novoButton
@@ -946,7 +939,7 @@ partial class PerfilAcessoForm
         novoButton.Name = "novoButton";
         novoButton.Size = new Size(280, 28);
         novoButton.TabIndex = 21;
-        novoButton.Text = "Editar Perfil                F6";
+        novoButton.Text = "Editar Perfil (F6)";
         novoButton.UseVisualStyleBackColor = false;
         // 
         // excluirButton
@@ -960,7 +953,7 @@ partial class PerfilAcessoForm
         excluirButton.Name = "excluirButton";
         excluirButton.Size = new Size(280, 28);
         excluirButton.TabIndex = 22;
-        excluirButton.Text = "Excluir Perfil                F8";
+        excluirButton.Text = "Excluir Perfil (F8)";
         excluirButton.UseVisualStyleBackColor = false;
         // 
         // footerBar
@@ -1303,7 +1296,6 @@ partial class PerfilAcessoForm
         customTitleBarPanel.Controls.Add(headerTitleIconPanel);
         customTitleBarPanel.Controls.Add(headerTitleLabel);
         customTitleBarPanel.Controls.Add(headerSubtitleLabel);
-        customTitleBarPanel.Controls.Add(sapStatusPanel);
         customTitleBarPanel.Controls.Add(minimizeWindowLabel);
         customTitleBarPanel.Controls.Add(maximizeWindowLabel);
         customTitleBarPanel.Controls.Add(closeWindowLabel);
@@ -1388,46 +1380,6 @@ partial class PerfilAcessoForm
         headerSubtitleLabel.Size = new Size(560, 17);
         headerSubtitleLabel.TabIndex = 5;
         headerSubtitleLabel.Text = "Permissões e níveis de acesso / Administração do sistema";
-        // 
-        // sapStatusPanel
-        // 
-        sapStatusPanel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        sapStatusPanel.BackColor = Color.Transparent;
-        sapStatusPanel.BorderColor = Color.FromArgb(200, 78, 10);
-        sapStatusPanel.BorderRadius = 12;
-        sapStatusPanel.Controls.Add(sapStatusDotLabel);
-        sapStatusPanel.Controls.Add(sapStatusLabel);
-        sapStatusPanel.FillColor = Color.FromArgb(200, 78, 10);
-        sapStatusPanel.Location = new Point(910, 10);
-        sapStatusPanel.Name = "sapStatusPanel";
-        sapStatusPanel.ShadowBlur = 0;
-        sapStatusPanel.ShadowOffsetY = 0;
-        sapStatusPanel.Size = new Size(190, 27);
-        sapStatusPanel.TabIndex = 6;
-        // 
-        // sapStatusDotLabel
-        // 
-        sapStatusDotLabel.BackColor = Color.Transparent;
-        sapStatusDotLabel.Font = new Font("Segoe UI Symbol", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        sapStatusDotLabel.ForeColor = Color.FromArgb(250, 204, 21);
-        sapStatusDotLabel.Location = new Point(11, 4);
-        sapStatusDotLabel.Name = "sapStatusDotLabel";
-        sapStatusDotLabel.Size = new Size(14, 18);
-        sapStatusDotLabel.TabIndex = 0;
-        sapStatusDotLabel.Text = "●";
-        sapStatusDotLabel.TextAlign = ContentAlignment.MiddleCenter;
-        // 
-        // sapStatusLabel
-        // 
-        sapStatusLabel.BackColor = Color.Transparent;
-        sapStatusLabel.Font = new Font("Cascadia Code", 7.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        sapStatusLabel.ForeColor = Color.White;
-        sapStatusLabel.Location = new Point(27, 5);
-        sapStatusLabel.Name = "sapStatusLabel";
-        sapStatusLabel.Size = new Size(151, 17);
-        sapStatusLabel.TabIndex = 0;
-        sapStatusLabel.Text = "SAP: não configurado";
-        sapStatusLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // minimizeWindowLabel
         // 
@@ -1776,7 +1728,6 @@ partial class PerfilAcessoForm
         ((System.ComponentModel.ISupportInitialize)companyLogoPictureBox).EndInit();
         headerTitleIconPanel.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)headerTitleIconPictureBox).EndInit();
-        sapStatusPanel.ResumeLayout(false);
         nivelAcessoInputPanel.ResumeLayout(false);
         usuariosInputPanel.ResumeLayout(false);
         usuariosInputPanel.PerformLayout();
@@ -1826,24 +1777,6 @@ partial class PerfilAcessoForm
         headerSubtitleLabel.Location = new Point(279, 29);
         headerSubtitleLabel.Size = new Size(560, 17);
         headerSubtitleLabel.Text = "Permissões e níveis de acesso / Administração do sistema";
-        sapStatusPanel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        sapStatusPanel.BorderColor = Color.FromArgb(200, 78, 10);
-        sapStatusPanel.BorderRadius = 12;
-        sapStatusPanel.Controls.Add(sapStatusDotLabel);
-        sapStatusPanel.Controls.Add(sapStatusLabel);
-        sapStatusPanel.FillColor = Color.FromArgb(200, 78, 10);
-        sapStatusPanel.Location = new Point(910, 10);
-        sapStatusPanel.Size = new Size(190, 27);
-        sapStatusDotLabel.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-        sapStatusDotLabel.ForeColor = Color.FromArgb(250, 204, 21);
-        sapStatusDotLabel.Location = new Point(11, 4);
-        sapStatusDotLabel.Size = new Size(14, 18);
-        sapStatusDotLabel.Text = "●";
-        sapStatusLabel.Font = new Font("Cascadia Code", 7F, FontStyle.Bold);
-        sapStatusLabel.ForeColor = Color.White;
-        sapStatusLabel.Location = new Point(27, 5);
-        sapStatusLabel.Size = new Size(151, 17);
-        sapStatusLabel.Text = "SAP: não configurado";
         ConfigureWindowButton(minimizeWindowLabel, "–", new Point(1218, 0), new Font("Segoe UI", 12F));
         ConfigureWindowButton(maximizeWindowLabel, "\uE922", new Point(1266, 0), new Font("Segoe MDL2 Assets", 9F));
         ConfigureWindowButton(closeWindowLabel, "\uE8BB", new Point(1314, 0), new Font("Segoe MDL2 Assets", 9F));

@@ -66,6 +66,45 @@ public sealed class PerfilAcessoAcoesNoCartaoTests
         Assert.Contains("LayoutDetailsCard();", metodo, StringComparison.Ordinal);
     }
 
+    [Fact] // 30/11/2026: a faixa reserva QUATRO colunas, senão dois botões esticam e ocupam meia tela
+    public void BarraDeAcoes_ReservaEspacoParaQuatro()
+    {
+        string layout = Bloco(Fonte("PerfilAcessoForm.cs"), "private void LayoutDetailsCard()");
+
+        Assert.Contains("const int ColunasDaFaixa = 4;", layout, StringComparison.Ordinal);
+        Assert.Contains("(ColunasDaFaixa - 1))) / ColunasDaFaixa", layout, StringComparison.Ordinal);
+        // a largura não pode voltar a depender de quantos botões estão visíveis
+        Assert.DoesNotContain("/ acoes.Count", layout, StringComparison.Ordinal);
+    }
+
+    [Fact] // o cabeçalho não tem mais o cartão de status do SAP, como na tela de usuário
+    public void Cabecalho_NaoTemMaisOCartaoDeStatusSap()
+        => Assert.DoesNotContain("sapStatus", Fonte("PerfilAcessoForm.Designer.cs"), StringComparison.OrdinalIgnoreCase);
+
+    [Fact] // o realce dos botões de janela sai do helper, não de cor cravada na tela
+    public void BotoesDeJanela_UsamOHelper()
+    {
+        string fonte = Fonte("PerfilAcessoForm.cs");
+
+        Assert.Contains("BarraDeTituloHelper.AplicarRealceDosBotoes(", fonte, StringComparison.Ordinal);
+        Assert.DoesNotContain("ConfigureTitleButtonHover", fonte, StringComparison.Ordinal);
+        Assert.DoesNotContain("Color.FromArgb(36, 46, 61)", fonte, StringComparison.Ordinal);
+    }
+
+    [Fact] // rótulo que anuncia tecla tem de ter tecla
+    public void TeclasAnunciadas_ExistemDeVerdade()
+    {
+        string fonte = Fonte("PerfilAcessoForm.cs");
+        string designer = Fonte("PerfilAcessoForm.Designer.cs");
+
+        Assert.Contains("\"Salvar Perfil (F5)\"", designer, StringComparison.Ordinal);
+        Assert.Contains("\"Editar Perfil (F6)\"", designer, StringComparison.Ordinal);
+        Assert.Contains("\"Excluir Perfil (F8)\"", designer, StringComparison.Ordinal);
+        Assert.Contains("case Keys.F5 when salvarButton.Visible", fonte, StringComparison.Ordinal);
+        Assert.Contains("case Keys.F6 when novoButton.Visible", fonte, StringComparison.Ordinal);
+        Assert.Contains("case Keys.F8 when excluirButton.Visible", fonte, StringComparison.Ordinal);
+    }
+
     /// <summary>Trecho da fonte a partir da assinatura até a próxima declaração de membro.</summary>
     private static string Bloco(string fonte, string assinatura)
     {

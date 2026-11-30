@@ -517,9 +517,11 @@ public partial class PerfilAcessoForm : Form
         maximizeWindowLabel.Click += (_, _) => ToggleWindowState();
         closeWindowLabel.Click += (_, _) => Close();
 
-        ConfigureTitleButtonHover(minimizeWindowLabel, Color.FromArgb(36, 46, 61));
-        ConfigureTitleButtonHover(maximizeWindowLabel, Color.FromArgb(36, 46, 61));
-        ConfigureTitleButtonHover(closeWindowLabel, Color.FromArgb(200, 78, 10));
+        // 30/11/2026: esta tela tambem tinha copia PROPRIA do realce, com a cor cravada (36,46,61) —
+        // um cinza quase preto, de antes do cabecalho virar laranja. O helper deriva o realce da cor
+        // do proprio cabecalho, como ja fazem as demais telas de cadastro.
+        Comum.BarraDeTituloHelper.AplicarRealceDosBotoes(
+            customTitleBarPanel, minimizeWindowLabel, maximizeWindowLabel, closeWindowLabel);
         //voltarButton.Click += (_, _) => Close();
         AlignHeaderRightControls();
     }
@@ -553,14 +555,6 @@ public partial class PerfilAcessoForm : Form
         WindowState = WindowState == FormWindowState.Maximized
             ? FormWindowState.Normal
             : FormWindowState.Maximized;
-    }
-
-    private static void ConfigureTitleButtonHover(Label button, Color hoverColor)
-    {
-        Color normalColor = button.BackColor;
-
-        button.MouseEnter += (_, _) => button.BackColor = hoverColor;
-        button.MouseLeave += (_, _) => button.BackColor = normalColor;
     }
 
     private void ConfigureFooterDate()
@@ -795,9 +789,18 @@ public partial class PerfilAcessoForm : Form
 
         if (acoes.Count > 0)
         {
+            // A FAIXA TEM SEMPRE QUATRO COLUNAS, mesmo com dois botoes na tela.
+            // Decisao do usuario em 30/11/2026: nao e para inventar um quarto botao — a tela tem tres
+            // acoes e elas se alternam por modo (Salvar ao criar; Editar/Excluir com perfil
+            // selecionado). O que incomodava era a LARGURA: dividindo pelo numero de botoes VISIVEIS,
+            // dois deles esticavam e ocupavam meia tela cada, nada parecidos com os do Cadastro de
+            // Usuario. Com a largura calculada sobre quatro colunas fixas, o botao sai do mesmo
+            // tamanho la e aqui, e as colunas que sobram ficam vazias.
+            const int ColunasDaFaixa = 4;
+
             int alturaDaAcao = Math.Max(34, Scale(40, scaleY));
             int folgaDaAcao = Scale(12, scaleX);
-            int larguraDaAcao = Math.Max(90, (cardInnerWidth - (folgaDaAcao * (acoes.Count - 1))) / acoes.Count);
+            int larguraDaAcao = Math.Max(90, (cardInnerWidth - (folgaDaAcao * (ColunasDaFaixa - 1))) / ColunasDaFaixa);
             int topoDasAcoes = detailsCard.Height - alturaDaAcao - Scale(24, scaleY);
 
             for (int i = 0; i < acoes.Count; i++)
@@ -1166,6 +1169,32 @@ public partial class PerfilAcessoForm : Form
         statusPanel.FillColor = StatusNeutroFundo;
         statusPanel.BorderColor = StatusNeutroTexto;
         statusLabel.ForeColor = StatusNeutroTexto;
+    }
+
+    /// <summary>
+    /// Atalhos de teclado: F5 Salvar, F6 Editar, F8 Excluir — so com o botao visivel e habilitado.
+    /// <para>
+    /// 30/11/2026: igual ao que aconteceu no Cadastro de Usuario, os botoes ANUNCIAVAM as teclas e a
+    /// tela nao tratava nenhuma — nao havia ProcessCmdKey aqui, enquanto Setor e as irmas ja tinham
+    /// o seu. Rotulo que promete atalho passa a ter atalho.
+    /// </para>
+    /// </summary>
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        switch (keyData)
+        {
+            case Keys.F5 when salvarButton.Visible && salvarButton.Enabled:
+                salvarButton.PerformClick();
+                return true;
+            case Keys.F6 when novoButton.Visible && novoButton.Enabled:
+                novoButton.PerformClick();
+                return true;
+            case Keys.F8 when excluirButton.Visible && excluirButton.Enabled:
+                excluirButton.PerformClick();
+                return true;
+        }
+
+        return base.ProcessCmdKey(ref msg, keyData);
     }
 
     private void AtualizarBotoesAcao(ModoAcaoBotoes modo)
