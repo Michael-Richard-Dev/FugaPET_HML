@@ -251,32 +251,35 @@ internal static class ShellCadastroFluidoHelper
         ArgumentNullException.ThrowIfNull(escalar);
         ArgumentNullException.ThrowIfNull(fonteBase);
 
+        // As CORES vem de EstiloGradeFugaPet — uma tinta so para o sistema inteiro. Os valores sao os
+        // mesmos de sempre; o que mudou e de onde eles vem, para que as telas de Processo possam usar
+        // exatamente as mesmas sem copiar numero nenhum.
         grade.BackgroundColor = Color.White;
         grade.BorderStyle = BorderStyle.None;
         grade.EnableHeadersVisualStyles = false;
-        grade.GridColor = Color.FromArgb(0xE2, 0xE8, 0xF0);
+        grade.GridColor = EstiloGradeFugaPet.LinhaDaGrade;
         grade.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
         grade.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
         grade.ColumnHeadersHeight = escalar(34);
         grade.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
         grade.ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
         {
-            BackColor = Color.FromArgb(0xF8, 0xFA, 0xFC),
-            ForeColor = Tinta,
+            BackColor = EstiloGradeFugaPet.FundoCabecalho,
+            ForeColor = EstiloGradeFugaPet.Tinta,
             Font = new Font("Segoe UI", fonteBase.Size, FontStyle.Bold),
             Alignment = DataGridViewContentAlignment.MiddleLeft,
             Padding = new Padding(escalar(8), 0, 0, 0),
-            SelectionBackColor = Color.FromArgb(0xF8, 0xFA, 0xFC),
-            SelectionForeColor = Tinta,
+            SelectionBackColor = EstiloGradeFugaPet.FundoCabecalho,
+            SelectionForeColor = EstiloGradeFugaPet.Tinta,
         };
         grade.DefaultCellStyle = new DataGridViewCellStyle
         {
             BackColor = Color.White,
-            ForeColor = Color.FromArgb(0x33, 0x3D, 0x4D),
+            ForeColor = EstiloGradeFugaPet.TintaCelula,
             Font = new Font("Segoe UI", fonteBase.Size),
             Padding = new Padding(escalar(8), 0, 0, 0),
-            SelectionBackColor = Color.FromArgb(0xFD, 0xE4, 0xD3),
-            SelectionForeColor = Tinta,
+            SelectionBackColor = EstiloGradeFugaPet.FundoSelecao,
+            SelectionForeColor = EstiloGradeFugaPet.Tinta,
         };
         grade.RowTemplate.Height = escalar(30);
     }

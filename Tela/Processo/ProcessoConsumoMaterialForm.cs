@@ -190,6 +190,12 @@ public partial class ProcessoConsumoMaterialForm : Form
         _configuracaoConsumo = ConfiguracaoTelaConsumoMaterialFactory.Criar(modo);
         _classificadorOrdemConsumo = classificadorOrdemConsumo ?? throw new ArgumentNullException(nameof(classificadorOrdemConsumo));
         InitializeComponent();
+
+        // 30/11/2026: a cor do cabecalho das grades vem de EstiloGradeFugaPet, nao mais de cada Designer.
+        // Aqui, DEPOIS do InitializeComponent, porque editar o .Designer.cs a mao e o que o Visual
+        // Studio desfaz sem avisar quando alguem reabre a tela no modo visual.
+        Comum.EstiloGradeFugaPet.AplicarCoresDeCabecalhoDeProcesso(productionDataGridView);
+        Comum.EstiloGradeFugaPet.AplicarCoresDeCabecalhoDeProcesso(materialDataGridView);
         AplicarConfiguracaoModoConsumo();
         CriarBotaoConfirmarConsumo();
         CriarBotaoPreviewSap261();

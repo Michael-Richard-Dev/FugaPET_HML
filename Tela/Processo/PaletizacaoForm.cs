@@ -1013,10 +1013,8 @@ public sealed class PaletizacaoForm : Form
             AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None,
             RowTemplate = { Height = 26 }
         };
-        grid.ColumnHeadersDefaultCellStyle.BackColor = CorHeaderEscuro;
-        grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+        Comum.EstiloGradeFugaPet.AplicarCoresDeCabecalhoDeProcesso(grid);
         grid.ColumnHeadersDefaultCellStyle.Font = FonteGridHeader;
-        grid.EnableHeadersVisualStyles = false;
         grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
         grid.ColumnHeadersHeight = 30;
         grid.DefaultCellStyle.Font = FonteGridCell;

@@ -102,8 +102,7 @@ public partial class ProcessoResultadoApontamentoForm : Form
 
     private void ConfigurarGridResultados()
     {
-        resultadosGridView.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(249, 250, 251);
-        resultadosGridView.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(75, 85, 99);
+        Comum.EstiloGradeFugaPet.AplicarCoresDeCabecalhoDeProcesso(resultadosGridView);
         resultadosGridView.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
         resultadosGridView.DefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
         resultadosGridView.DefaultCellStyle.ForeColor = Color.FromArgb(31, 41, 55);

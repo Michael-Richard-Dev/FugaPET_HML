@@ -190,6 +190,12 @@ public partial class ProcessoEntradaProdutoForm : Form
         _impressaoEntrada = _controller.Impressao;
         _taraController = _controller.Tara;
         InitializeComponent();
+
+        // 30/11/2026: a cor do cabecalho das grades vem de EstiloGradeFugaPet, nao mais de cada Designer.
+        // Aqui, DEPOIS do InitializeComponent, porque editar o .Designer.cs a mao e o que o Visual
+        // Studio desfaz sem avisar quando alguem reabre a tela no modo visual.
+        Comum.EstiloGradeFugaPet.AplicarCoresDeCabecalhoDeProcesso(productionDataGridView);
+        Comum.EstiloGradeFugaPet.AplicarCoresDeCabecalhoDeProcesso(materialDataGridView);
         AplicarConfiguracaoModoEntrada();
         cellUserText.Text = global::FugaPET_HML.Tela.Comum.UsuarioLogadoUiHelper.ObterTextoUsuarioRodape();
         cellBancoText.Text = global::FugaPET_HML.Tela.Comum.RodapeBancoHelper.ObterTextoBancoDados();

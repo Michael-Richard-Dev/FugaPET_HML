@@ -126,8 +126,7 @@ public partial class ProcessoControleApontamentosForm : Form
 
     private void ConfigurarGridOperacoes()
     {
-        operacoesGridView.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(249, 250, 251);
-        operacoesGridView.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(75, 85, 99);
+        Comum.EstiloGradeFugaPet.AplicarCoresDeCabecalhoDeProcesso(operacoesGridView);
         operacoesGridView.ColumnHeadersDefaultCellStyle.Font =
             new Font("Segoe UI", 8.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
         operacoesGridView.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 0, 0, 0);
