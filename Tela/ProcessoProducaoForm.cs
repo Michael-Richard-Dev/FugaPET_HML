@@ -18,9 +18,6 @@ public partial class ProcessoProducaoForm : UserControl
     public event EventHandler? EntradaMateriaPrimaRequested;
     public event EventHandler? EntradaQuimicosRequested;
     public event EventHandler? ProcessoProdutoAcabadoRequested;
-    public event EventHandler? ProcessoSemiAcabadoRequested;
-    public event EventHandler? ProcessoConsumoMaterialRequested;
-    public event EventHandler? ProcessoConsumoQuimicosRequested;
     public event EventHandler? OrdensAndamentoRequested;
     public event EventHandler? PaletizacaoRequested;
 
@@ -66,7 +63,7 @@ public partial class ProcessoProducaoForm : UserControl
             new Point(28, 602),
             "Paletização por\r\nHU",
             "Formação de paletes\r\npor HU de caixas",
-            "F8",
+            "F5",
             out paletizacaoIconLabel,
             out paletizacaoTitleLabel,
             out paletizacaoDescriptionLabel,
@@ -84,9 +81,6 @@ public partial class ProcessoProducaoForm : UserControl
         [
             entradaProdutoCard,
             entradaQuimicosCard,
-            processoConsumoMaterialCard,
-            processoConsumoQuimicosCard,
-            processoSemiAcabadoCard,
             processoProdutoAcabadoCard,
             ordensAndamentoCard,
             controleApontamentosCard,
@@ -238,18 +232,12 @@ public partial class ProcessoProducaoForm : UserControl
         entradaIconLabel.Image = new Bitmap(source);
         entradaQuimicosIconLabel.Image = new Bitmap(source);
         processIconLabel.Image = new Bitmap(source);
-        pesagemIconLabel.Image = new Bitmap(source);
-        quimicosIconLabel.Image = new Bitmap(source);
-        semiAcabadoIconLabel.Image = new Bitmap(source);
         ordensIconLabel.Image = new Bitmap(source);
         apontamentosIconLabel.Image = new Bitmap(source);
         if (paletizacaoIconLabel is not null) { paletizacaoIconLabel.Image = new Bitmap(source); }
         entradaIconLabel.Text = string.Empty;
         entradaQuimicosIconLabel.Text = string.Empty;
         processIconLabel.Text = string.Empty;
-        pesagemIconLabel.Text = string.Empty;
-        quimicosIconLabel.Text = string.Empty;
-        semiAcabadoIconLabel.Text = string.Empty;
         ordensIconLabel.Text = string.Empty;
         apontamentosIconLabel.Text = string.Empty;
         if (paletizacaoIconLabel is not null) { paletizacaoIconLabel.Text = string.Empty; }
@@ -302,14 +290,6 @@ public partial class ProcessoProducaoForm : UserControl
         entradaQuimicosShortcutLabel.Click += OnEntradaQuimicosClick;
         entradaQuimicosArrowLabel.Click += OnEntradaQuimicosClick;
 
-        processoSemiAcabadoCard.Click += OnProcessoSemiAcabadoClick;
-        semiAcabadoIconPanel.Click += OnProcessoSemiAcabadoClick;
-        semiAcabadoIconLabel.Click += OnProcessoSemiAcabadoClick;
-        semiAcabadoTitleLabel.Click += OnProcessoSemiAcabadoClick;
-        semiAcabadoDescriptionLabel.Click += OnProcessoSemiAcabadoClick;
-        semiAcabadoStatusLabel.Click += OnProcessoSemiAcabadoClick;
-        semiAcabadoShortcutLabel.Click += OnProcessoSemiAcabadoClick;
-        semiAcabadoArrowLabel.Click += OnProcessoSemiAcabadoClick;
 
         processoProdutoAcabadoCard.Click += OnProcessoProdutoAcabadoClick;
         processIconPanel.Click += OnProcessoProdutoAcabadoClick;
@@ -320,23 +300,7 @@ public partial class ProcessoProducaoForm : UserControl
         processShortcutLabel.Click += OnProcessoProdutoAcabadoClick;
         processArrowLabel.Click += OnProcessoProdutoAcabadoClick;
 
-        processoConsumoMaterialCard.Click += OnProcessoConsumoMaterialClick;
-        pesagemIconPanel.Click += OnProcessoConsumoMaterialClick;
-        pesagemIconLabel.Click += OnProcessoConsumoMaterialClick;
-        pesagemTitleLabel.Click += OnProcessoConsumoMaterialClick;
-        pesagemDescriptionLabel.Click += OnProcessoConsumoMaterialClick;
-        pesagemStatusLabel.Click += OnProcessoConsumoMaterialClick;
-        pesagemShortcutLabel.Click += OnProcessoConsumoMaterialClick;
-        pesagemArrowLabel.Click += OnProcessoConsumoMaterialClick;
 
-        processoConsumoQuimicosCard.Click += OnProcessoConsumoQuimicosClick;
-        quimicosIconPanel.Click += OnProcessoConsumoQuimicosClick;
-        quimicosIconLabel.Click += OnProcessoConsumoQuimicosClick;
-        quimicosTitleLabel.Click += OnProcessoConsumoQuimicosClick;
-        quimicosDescriptionLabel.Click += OnProcessoConsumoQuimicosClick;
-        quimicosStatusLabel.Click += OnProcessoConsumoQuimicosClick;
-        quimicosShortcutLabel.Click += OnProcessoConsumoQuimicosClick;
-        quimicosArrowLabel.Click += OnProcessoConsumoQuimicosClick;
 
         ordensAndamentoCard.Click += OnOrdensAndamentoClick;
         ordensIconPanel.Click += OnOrdensAndamentoClick;
@@ -387,22 +351,6 @@ public partial class ProcessoProducaoForm : UserControl
     private void OnProcessoProdutoAcabadoClick(object? sender, EventArgs e)
     {
         ProcessoProdutoAcabadoRequested?.Invoke(this, EventArgs.Empty);
-    }
-
-    private void OnProcessoSemiAcabadoClick(object? sender, EventArgs e)
-    {
-        ProcessoSemiAcabadoRequested?.Invoke(this, EventArgs.Empty);
-    }
-
-    private void OnProcessoConsumoMaterialClick(object? sender, EventArgs e)
-    {
-        ProcessoConsumoMaterialRequested?.Invoke(this, EventArgs.Empty);
-    }
-
-    private void OnProcessoConsumoQuimicosClick(object? sender, EventArgs e)
-    {
-        _ = ModoConsumoMaterial.Quimico;
-        ProcessoConsumoQuimicosRequested?.Invoke(this, EventArgs.Empty);
     }
 
     private void OnOrdensAndamentoClick(object? sender, EventArgs e)

@@ -9,14 +9,14 @@ public sealed class ProcessoProducaoCompactFkeys077Tests
 {
     public static TheoryData<string, string, Point> Modulos => new()
     {
+        // 30/11/2026: Consumo de Materia-Prima, Consumo de Quimicos e Semi-Acabado sairam desta
+        // tela — quem as chama e o Controle de Apontamentos, ja com a OP do contexto. Os cinco que
+        // ficaram ocupam F1..F5 SEM LACUNA, que e a regra do GATE 077 desde a primeira remocao.
         { "entradaProdutoCard", "F1", new Point(28, 70) },
-        { "processoConsumoMaterialCard", "F2", new Point(284, 70) },
-        { "processoConsumoQuimicosCard", "F3", new Point(540, 70) },
-        { "processoSemiAcabadoCard", "F4", new Point(796, 70) },
-        { "processoProdutoAcabadoCard", "F5", new Point(28, 336) },
-        { "ordensAndamentoCard", "F6", new Point(284, 336) },
-        { "controleApontamentosCard", "F7", new Point(540, 336) },
-        { "paletizacaoCard", "F8", new Point(796, 336) }
+        { "processoProdutoAcabadoCard", "F2", new Point(284, 70) },
+        { "ordensAndamentoCard", "F3", new Point(540, 70) },
+        { "controleApontamentosCard", "F4", new Point(796, 70) },
+        { "paletizacaoCard", "F5", new Point(28, 336) }
     };
 
     [Theory]
@@ -51,13 +51,10 @@ public sealed class ProcessoProducaoCompactFkeys077Tests
 
     [Theory]
     [InlineData("F1", "OpenProcessoEntradaProdutoAsync()")]
-    [InlineData("F2", "OpenProcessoConsumoMaterialAsync()")]
-    [InlineData("F3", "OpenProcessoConsumoMaterialAsync(global::FugaPET_HML.Modelo.Processo.ModoConsumoMaterial.Quimico)")]
-    [InlineData("F4", "OpenProcessoSemiAcabadoAsync()")]
-    [InlineData("F5", "OpenProcessoProdutoAcabadoAsync()")]
-    [InlineData("F6", "OpenConsultaOrdemProducaoAsync()")]
-    [InlineData("F7", "OpenControleApontamentosAsync()")]
-    [InlineData("F8", "OpenPaletizacaoAsync()")]
+    [InlineData("F2", "OpenProcessoProdutoAcabadoAsync()")]
+    [InlineData("F3", "OpenConsultaOrdemProducaoAsync()")]
+    [InlineData("F4", "OpenControleApontamentosAsync()")]
+    [InlineData("F5", "OpenPaletizacaoAsync()")]
     public void AtalhoReal_AbreModuloCorrespondente(string tecla, string chamada)
     {
         string painel = LerArquivo("Tela", "PainelInicialForm.cs");
@@ -88,7 +85,7 @@ public sealed class ProcessoProducaoCompactFkeys077Tests
     }
 
     [Fact]
-    public void AtalhosVisuaisEBindingsReais_SaoEquivalentesDeF1AteF8()
+    public void AtalhosVisuaisEBindingsReais_SaoEquivalentesDeF1AteF5()
     {
         using ProcessoProducaoForm form = new();
         string painel = LerArquivo("Tela", "PainelInicialForm.cs");

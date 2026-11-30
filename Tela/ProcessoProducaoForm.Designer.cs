@@ -7,14 +7,6 @@ partial class ProcessoProducaoForm
     private System.ComponentModel.IContainer components = null;
     private Panel contentPanel;
     private Label sectionTitleLabel;
-    private RoundedPanel processoSemiAcabadoCard;
-    private RoundedPanel semiAcabadoIconPanel;
-    private Label semiAcabadoIconLabel;
-    private Label semiAcabadoTitleLabel;
-    private Label semiAcabadoDescriptionLabel;
-    private Label semiAcabadoStatusLabel;
-    private Label semiAcabadoShortcutLabel;
-    private Label semiAcabadoArrowLabel;
     private RoundedPanel processoProdutoAcabadoCard;
     private RoundedPanel processIconPanel;
     private Label processIconLabel;
@@ -23,22 +15,6 @@ partial class ProcessoProducaoForm
     private Label processStatusLabel;
     private Label processShortcutLabel;
     private Label processArrowLabel;
-    private RoundedPanel processoConsumoMaterialCard;
-    private RoundedPanel pesagemIconPanel;
-    private Label pesagemIconLabel;
-    private Label pesagemTitleLabel;
-    private Label pesagemDescriptionLabel;
-    private Label pesagemStatusLabel;
-    private Label pesagemShortcutLabel;
-    private Label pesagemArrowLabel;
-    private RoundedPanel processoConsumoQuimicosCard;
-    private RoundedPanel quimicosIconPanel;
-    private Label quimicosIconLabel;
-    private Label quimicosTitleLabel;
-    private Label quimicosDescriptionLabel;
-    private Label quimicosStatusLabel;
-    private Label quimicosShortcutLabel;
-    private Label quimicosArrowLabel;
     private RoundedPanel ordensAndamentoCard;
     private RoundedPanel ordensIconPanel;
     private Label ordensIconLabel;
@@ -87,14 +63,6 @@ partial class ProcessoProducaoForm
     {
         contentPanel = new Panel();
         sectionTitleLabel = new Label();
-        processoSemiAcabadoCard = new RoundedPanel();
-        semiAcabadoIconPanel = new RoundedPanel();
-        semiAcabadoIconLabel = new Label();
-        semiAcabadoTitleLabel = new Label();
-        semiAcabadoDescriptionLabel = new Label();
-        semiAcabadoStatusLabel = new Label();
-        semiAcabadoShortcutLabel = new Label();
-        semiAcabadoArrowLabel = new Label();
         processoProdutoAcabadoCard = new RoundedPanel();
         processIconPanel = new RoundedPanel();
         processIconLabel = new Label();
@@ -103,22 +71,6 @@ partial class ProcessoProducaoForm
         processStatusLabel = new Label();
         processShortcutLabel = new Label();
         processArrowLabel = new Label();
-        processoConsumoMaterialCard = new RoundedPanel();
-        pesagemIconPanel = new RoundedPanel();
-        pesagemIconLabel = new Label();
-        pesagemTitleLabel = new Label();
-        pesagemDescriptionLabel = new Label();
-        pesagemStatusLabel = new Label();
-        pesagemShortcutLabel = new Label();
-        pesagemArrowLabel = new Label();
-        processoConsumoQuimicosCard = new RoundedPanel();
-        quimicosIconPanel = new RoundedPanel();
-        quimicosIconLabel = new Label();
-        quimicosTitleLabel = new Label();
-        quimicosDescriptionLabel = new Label();
-        quimicosStatusLabel = new Label();
-        quimicosShortcutLabel = new Label();
-        quimicosArrowLabel = new Label();
         ordensAndamentoCard = new RoundedPanel();
         ordensIconPanel = new RoundedPanel();
         ordensIconLabel = new Label();
@@ -152,14 +104,8 @@ partial class ProcessoProducaoForm
         entradaQuimicosShortcutLabel = new Label();
         entradaQuimicosArrowLabel = new Label();
         contentPanel.SuspendLayout();
-        processoSemiAcabadoCard.SuspendLayout();
-        semiAcabadoIconPanel.SuspendLayout();
         processoProdutoAcabadoCard.SuspendLayout();
         processIconPanel.SuspendLayout();
-        processoConsumoMaterialCard.SuspendLayout();
-        pesagemIconPanel.SuspendLayout();
-        processoConsumoQuimicosCard.SuspendLayout();
-        quimicosIconPanel.SuspendLayout();
         ordensAndamentoCard.SuspendLayout();
         ordensIconPanel.SuspendLayout();
         entradaProdutoCard.SuspendLayout();
@@ -173,10 +119,7 @@ partial class ProcessoProducaoForm
         contentPanel.BackColor = Color.FromArgb(247, 248, 250);
         contentPanel.Controls.Add(sectionTitleLabel);
         contentPanel.Controls.Add(entradaProdutoCard);
-        contentPanel.Controls.Add(processoSemiAcabadoCard);
         contentPanel.Controls.Add(processoProdutoAcabadoCard);
-        contentPanel.Controls.Add(processoConsumoMaterialCard);
-        contentPanel.Controls.Add(processoConsumoQuimicosCard);
         contentPanel.Controls.Add(ordensAndamentoCard);
         contentPanel.Controls.Add(controleApontamentosCard);
         contentPanel.Controls.Add(entradaQuimicosCard);
@@ -198,118 +141,6 @@ partial class ProcessoProducaoForm
         sectionTitleLabel.TabIndex = 0;
         sectionTitleLabel.Text = "Módulos de Leitura";
         sectionTitleLabel.TextAlign = ContentAlignment.MiddleLeft;
-        // 
-        // processoSemiAcabadoCard
-        // 
-        processoSemiAcabadoCard.BackColor = Color.Transparent;
-        processoSemiAcabadoCard.BorderColor = Color.FromArgb(226, 232, 240);
-        processoSemiAcabadoCard.Controls.Add(semiAcabadoIconPanel);
-        processoSemiAcabadoCard.Controls.Add(semiAcabadoTitleLabel);
-        processoSemiAcabadoCard.Controls.Add(semiAcabadoDescriptionLabel);
-        processoSemiAcabadoCard.Controls.Add(semiAcabadoStatusLabel);
-        processoSemiAcabadoCard.Controls.Add(semiAcabadoShortcutLabel);
-        processoSemiAcabadoCard.Controls.Add(semiAcabadoArrowLabel);
-        processoSemiAcabadoCard.Cursor = Cursors.Hand;
-        processoSemiAcabadoCard.Location = new Point(28, 336);
-        processoSemiAcabadoCard.Name = "processoSemiAcabadoCard";
-        processoSemiAcabadoCard.ShadowBlur = 0;
-        processoSemiAcabadoCard.ShadowOffsetY = 0;
-        processoSemiAcabadoCard.Size = new Size(240, 250);
-        processoSemiAcabadoCard.TabIndex = 6;
-        // 
-        // semiAcabadoIconPanel
-        // 
-        semiAcabadoIconPanel.BackColor = Color.Transparent;
-        semiAcabadoIconPanel.BorderRadius = 9;
-        semiAcabadoIconPanel.Controls.Add(semiAcabadoIconLabel);
-        semiAcabadoIconPanel.Cursor = Cursors.Hand;
-        semiAcabadoIconPanel.FillColor = Color.FromArgb(253, 228, 211);
-        semiAcabadoIconPanel.Location = new Point(92, 20);
-        semiAcabadoIconPanel.Name = "semiAcabadoIconPanel";
-        semiAcabadoIconPanel.ShadowBlur = 0;
-        semiAcabadoIconPanel.ShadowOffsetY = 0;
-        semiAcabadoIconPanel.Size = new Size(56, 56);
-        semiAcabadoIconPanel.TabIndex = 0;
-        // 
-        // semiAcabadoIconLabel
-        // 
-        semiAcabadoIconLabel.BackColor = Color.Transparent;
-        semiAcabadoIconLabel.Cursor = Cursors.Hand;
-        semiAcabadoIconLabel.Dock = DockStyle.Fill;
-        semiAcabadoIconLabel.Font = new Font("Segoe MDL2 Assets", 22F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        semiAcabadoIconLabel.ForeColor = Color.FromArgb(200, 78, 10);
-        semiAcabadoIconLabel.ImageAlign = ContentAlignment.MiddleCenter;
-        semiAcabadoIconLabel.Location = new Point(0, 0);
-        semiAcabadoIconLabel.Name = "semiAcabadoIconLabel";
-        semiAcabadoIconLabel.Size = new Size(56, 56);
-        semiAcabadoIconLabel.TabIndex = 0;
-        semiAcabadoIconLabel.Text = "";
-        semiAcabadoIconLabel.TextAlign = ContentAlignment.MiddleCenter;
-        // 
-        // semiAcabadoTitleLabel
-        // 
-        semiAcabadoTitleLabel.BackColor = Color.Transparent;
-        semiAcabadoTitleLabel.Cursor = Cursors.Hand;
-        semiAcabadoTitleLabel.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        semiAcabadoTitleLabel.ForeColor = Color.FromArgb(17, 24, 39);
-        semiAcabadoTitleLabel.Location = new Point(20, 92);
-        semiAcabadoTitleLabel.Name = "semiAcabadoTitleLabel";
-        semiAcabadoTitleLabel.Size = new Size(202, 62);
-        semiAcabadoTitleLabel.TabIndex = 1;
-        semiAcabadoTitleLabel.Text = "Produto\r\nSemi-Acabado";
-        semiAcabadoTitleLabel.TextAlign = ContentAlignment.MiddleCenter;
-        // 
-        // semiAcabadoDescriptionLabel
-        // 
-        semiAcabadoDescriptionLabel.BackColor = Color.Transparent;
-        semiAcabadoDescriptionLabel.Cursor = Cursors.Hand;
-        semiAcabadoDescriptionLabel.Font = new Font("Segoe UI", 9.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        semiAcabadoDescriptionLabel.ForeColor = Color.FromArgb(75, 85, 99);
-        semiAcabadoDescriptionLabel.Location = new Point(20, 156);
-        semiAcabadoDescriptionLabel.Name = "semiAcabadoDescriptionLabel";
-        semiAcabadoDescriptionLabel.Size = new Size(175, 46);
-        semiAcabadoDescriptionLabel.TabIndex = 2;
-        semiAcabadoDescriptionLabel.Text = "Entrada 101 por ordem\r\nde produção / SAP.";
-        semiAcabadoDescriptionLabel.TextAlign = ContentAlignment.MiddleCenter;
-        // 
-        // semiAcabadoStatusLabel
-        // 
-        semiAcabadoStatusLabel.BackColor = Color.FromArgb(220, 252, 231);
-        semiAcabadoStatusLabel.Cursor = Cursors.Hand;
-        semiAcabadoStatusLabel.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        semiAcabadoStatusLabel.ForeColor = Color.FromArgb(22, 163, 74);
-        semiAcabadoStatusLabel.Location = new Point(20, 214);
-        semiAcabadoStatusLabel.Name = "semiAcabadoStatusLabel";
-        semiAcabadoStatusLabel.Size = new Size(82, 28);
-        semiAcabadoStatusLabel.TabIndex = 3;
-        semiAcabadoStatusLabel.Text = "Disponível";
-        semiAcabadoStatusLabel.TextAlign = ContentAlignment.MiddleCenter;
-        // 
-        // semiAcabadoShortcutLabel
-        // 
-        semiAcabadoShortcutLabel.BackColor = Color.FromArgb(243, 244, 246);
-        semiAcabadoShortcutLabel.Cursor = Cursors.Hand;
-        semiAcabadoShortcutLabel.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        semiAcabadoShortcutLabel.ForeColor = Color.FromArgb(75, 85, 99);
-        semiAcabadoShortcutLabel.Location = new Point(110, 214);
-        semiAcabadoShortcutLabel.Name = "semiAcabadoShortcutLabel";
-        semiAcabadoShortcutLabel.Size = new Size(38, 28);
-        semiAcabadoShortcutLabel.TabIndex = 4;
-        semiAcabadoShortcutLabel.Text = "F4";
-        semiAcabadoShortcutLabel.TextAlign = ContentAlignment.MiddleCenter;
-        // 
-        // semiAcabadoArrowLabel
-        // 
-        semiAcabadoArrowLabel.BackColor = Color.Transparent;
-        semiAcabadoArrowLabel.Cursor = Cursors.Hand;
-        semiAcabadoArrowLabel.Font = new Font("Segoe UI", 21F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        semiAcabadoArrowLabel.ForeColor = Color.FromArgb(200, 78, 10);
-        semiAcabadoArrowLabel.Location = new Point(190, 207);
-        semiAcabadoArrowLabel.Name = "semiAcabadoArrowLabel";
-        semiAcabadoArrowLabel.Size = new Size(32, 36);
-        semiAcabadoArrowLabel.TabIndex = 5;
-        semiAcabadoArrowLabel.Text = "→";
-        semiAcabadoArrowLabel.TextAlign = ContentAlignment.MiddleCenter;
         // 
         // processoProdutoAcabadoCard
         // 
@@ -408,7 +239,7 @@ partial class ProcessoProducaoForm
         processShortcutLabel.Name = "processShortcutLabel";
         processShortcutLabel.Size = new Size(38, 28);
         processShortcutLabel.TabIndex = 4;
-        processShortcutLabel.Text = "F5";
+        processShortcutLabel.Text = "F2";
         processShortcutLabel.TextAlign = ContentAlignment.MiddleCenter;
         // 
         // processArrowLabel
@@ -423,231 +254,6 @@ partial class ProcessoProducaoForm
         processArrowLabel.TabIndex = 5;
         processArrowLabel.Text = "→";
         processArrowLabel.TextAlign = ContentAlignment.MiddleCenter;
-        // 
-        // processoConsumoMaterialCard
-        // 
-        processoConsumoMaterialCard.BackColor = Color.Transparent;
-        processoConsumoMaterialCard.BorderColor = Color.FromArgb(226, 232, 240);
-        processoConsumoMaterialCard.Controls.Add(pesagemIconPanel);
-        processoConsumoMaterialCard.Controls.Add(pesagemTitleLabel);
-        processoConsumoMaterialCard.Controls.Add(pesagemDescriptionLabel);
-        processoConsumoMaterialCard.Controls.Add(pesagemStatusLabel);
-        processoConsumoMaterialCard.Controls.Add(pesagemShortcutLabel);
-        processoConsumoMaterialCard.Controls.Add(pesagemArrowLabel);
-        processoConsumoMaterialCard.Cursor = Cursors.Hand;
-        processoConsumoMaterialCard.Location = new Point(540, 70);
-        processoConsumoMaterialCard.Name = "processoConsumoMaterialCard";
-        processoConsumoMaterialCard.ShadowBlur = 0;
-        processoConsumoMaterialCard.ShadowOffsetY = 0;
-        processoConsumoMaterialCard.Size = new Size(240, 250);
-        processoConsumoMaterialCard.TabIndex = 2;
-        // 
-        // pesagemIconPanel
-        // 
-        pesagemIconPanel.BackColor = Color.Transparent;
-        pesagemIconPanel.BorderRadius = 9;
-        pesagemIconPanel.Controls.Add(pesagemIconLabel);
-        pesagemIconPanel.Cursor = Cursors.Hand;
-        pesagemIconPanel.FillColor = Color.FromArgb(253, 228, 211);
-        pesagemIconPanel.Location = new Point(92, 20);
-        pesagemIconPanel.Name = "pesagemIconPanel";
-        pesagemIconPanel.ShadowBlur = 0;
-        pesagemIconPanel.ShadowOffsetY = 0;
-        pesagemIconPanel.Size = new Size(56, 56);
-        pesagemIconPanel.TabIndex = 0;
-        // 
-        // pesagemIconLabel
-        // 
-        pesagemIconLabel.BackColor = Color.Transparent;
-        pesagemIconLabel.Cursor = Cursors.Hand;
-        pesagemIconLabel.Dock = DockStyle.Fill;
-        pesagemIconLabel.Font = new Font("Segoe MDL2 Assets", 22F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        pesagemIconLabel.ForeColor = Color.FromArgb(37, 99, 235);
-        pesagemIconLabel.Image = (Image)Properties.Resources.ResourceManager.GetObject("producao_24x_red");
-        pesagemIconLabel.ImageAlign = ContentAlignment.MiddleCenter;
-        pesagemIconLabel.Location = new Point(0, 0);
-        pesagemIconLabel.Name = "pesagemIconLabel";
-        pesagemIconLabel.Size = new Size(56, 56);
-        pesagemIconLabel.TabIndex = 0;
-        pesagemIconLabel.Text = "";
-        pesagemIconLabel.TextAlign = ContentAlignment.MiddleCenter;
-        // 
-        // pesagemTitleLabel
-        // 
-        pesagemTitleLabel.BackColor = Color.Transparent;
-        pesagemTitleLabel.Cursor = Cursors.Hand;
-        pesagemTitleLabel.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        pesagemTitleLabel.ForeColor = Color.FromArgb(17, 24, 39);
-        pesagemTitleLabel.Location = new Point(20, 92);
-        pesagemTitleLabel.Name = "pesagemTitleLabel";
-        pesagemTitleLabel.Size = new Size(202, 62);
-        pesagemTitleLabel.TabIndex = 1;
-        pesagemTitleLabel.Text = "Consumo de\r\nMatéria-Prima";
-        pesagemTitleLabel.TextAlign = ContentAlignment.MiddleCenter;
-        // 
-        // pesagemDescriptionLabel
-        // 
-        pesagemDescriptionLabel.BackColor = Color.Transparent;
-        pesagemDescriptionLabel.Cursor = Cursors.Hand;
-        pesagemDescriptionLabel.Font = new Font("Segoe UI", 9.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        pesagemDescriptionLabel.ForeColor = Color.FromArgb(75, 85, 99);
-        pesagemDescriptionLabel.Location = new Point(20, 156);
-        pesagemDescriptionLabel.Name = "pesagemDescriptionLabel";
-        pesagemDescriptionLabel.Size = new Size(175, 46);
-        pesagemDescriptionLabel.TabIndex = 2;
-        pesagemDescriptionLabel.Text = "Consumo de matéria-prima\r\npor ordem / Integração SAP.";
-        pesagemDescriptionLabel.TextAlign = ContentAlignment.MiddleCenter;
-        // 
-        // pesagemStatusLabel
-        // 
-        pesagemStatusLabel.BackColor = Color.FromArgb(220, 252, 231);
-        pesagemStatusLabel.Cursor = Cursors.Hand;
-        pesagemStatusLabel.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        pesagemStatusLabel.ForeColor = Color.FromArgb(22, 163, 74);
-        pesagemStatusLabel.Location = new Point(20, 214);
-        pesagemStatusLabel.Name = "pesagemStatusLabel";
-        pesagemStatusLabel.Size = new Size(82, 28);
-        pesagemStatusLabel.TabIndex = 3;
-        pesagemStatusLabel.Text = "Disponível";
-        pesagemStatusLabel.TextAlign = ContentAlignment.MiddleCenter;
-        // 
-        // pesagemShortcutLabel
-        // 
-        pesagemShortcutLabel.BackColor = Color.FromArgb(243, 244, 246);
-        pesagemShortcutLabel.Cursor = Cursors.Hand;
-        pesagemShortcutLabel.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        pesagemShortcutLabel.ForeColor = Color.FromArgb(75, 85, 99);
-        pesagemShortcutLabel.Location = new Point(110, 214);
-        pesagemShortcutLabel.Name = "pesagemShortcutLabel";
-        pesagemShortcutLabel.Size = new Size(38, 28);
-        pesagemShortcutLabel.TabIndex = 4;
-        pesagemShortcutLabel.Text = "F2";
-        pesagemShortcutLabel.TextAlign = ContentAlignment.MiddleCenter;
-        // 
-        // pesagemArrowLabel
-        // 
-        pesagemArrowLabel.BackColor = Color.Transparent;
-        pesagemArrowLabel.Cursor = Cursors.Hand;
-        pesagemArrowLabel.Font = new Font("Segoe UI", 21F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        pesagemArrowLabel.ForeColor = Color.FromArgb(200, 78, 10);
-        pesagemArrowLabel.Location = new Point(190, 207);
-        pesagemArrowLabel.Name = "pesagemArrowLabel";
-        pesagemArrowLabel.Size = new Size(32, 36);
-        pesagemArrowLabel.TabIndex = 5;
-        pesagemArrowLabel.Text = "→";
-        pesagemArrowLabel.TextAlign = ContentAlignment.MiddleCenter;
-        //
-        // processoConsumoQuimicosCard
-        //
-        processoConsumoQuimicosCard.BackColor = Color.Transparent;
-        processoConsumoQuimicosCard.BorderColor = Color.FromArgb(226, 232, 240);
-        processoConsumoQuimicosCard.Controls.Add(quimicosIconPanel);
-        processoConsumoQuimicosCard.Controls.Add(quimicosTitleLabel);
-        processoConsumoQuimicosCard.Controls.Add(quimicosDescriptionLabel);
-        processoConsumoQuimicosCard.Controls.Add(quimicosStatusLabel);
-        processoConsumoQuimicosCard.Controls.Add(quimicosShortcutLabel);
-        processoConsumoQuimicosCard.Controls.Add(quimicosArrowLabel);
-        processoConsumoQuimicosCard.Cursor = Cursors.Hand;
-        processoConsumoQuimicosCard.Location = new Point(796, 70);
-        processoConsumoQuimicosCard.Name = "processoConsumoQuimicosCard";
-        processoConsumoQuimicosCard.ShadowBlur = 0;
-        processoConsumoQuimicosCard.ShadowOffsetY = 0;
-        processoConsumoQuimicosCard.Size = new Size(240, 250);
-        processoConsumoQuimicosCard.TabIndex = 5;
-        //
-        // quimicosIconPanel
-        //
-        quimicosIconPanel.BackColor = Color.Transparent;
-        quimicosIconPanel.BorderRadius = 9;
-        quimicosIconPanel.Controls.Add(quimicosIconLabel);
-        quimicosIconPanel.Cursor = Cursors.Hand;
-        quimicosIconPanel.FillColor = Color.FromArgb(253, 228, 211);
-        quimicosIconPanel.Location = new Point(92, 20);
-        quimicosIconPanel.Name = "quimicosIconPanel";
-        quimicosIconPanel.ShadowBlur = 0;
-        quimicosIconPanel.ShadowOffsetY = 0;
-        quimicosIconPanel.Size = new Size(56, 56);
-        quimicosIconPanel.TabIndex = 0;
-        //
-        // quimicosIconLabel
-        //
-        quimicosIconLabel.BackColor = Color.Transparent;
-        quimicosIconLabel.Cursor = Cursors.Hand;
-        quimicosIconLabel.Dock = DockStyle.Fill;
-        quimicosIconLabel.Font = new Font("Segoe MDL2 Assets", 22F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        quimicosIconLabel.ForeColor = Color.FromArgb(200, 78, 10);
-        quimicosIconLabel.ImageAlign = ContentAlignment.MiddleCenter;
-        quimicosIconLabel.Location = new Point(0, 0);
-        quimicosIconLabel.Name = "quimicosIconLabel";
-        quimicosIconLabel.Size = new Size(56, 56);
-        quimicosIconLabel.TabIndex = 0;
-        quimicosIconLabel.Text = "";
-        quimicosIconLabel.TextAlign = ContentAlignment.MiddleCenter;
-        //
-        // quimicosTitleLabel
-        //
-        quimicosTitleLabel.BackColor = Color.Transparent;
-        quimicosTitleLabel.Cursor = Cursors.Hand;
-        quimicosTitleLabel.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        quimicosTitleLabel.ForeColor = Color.FromArgb(17, 24, 39);
-        quimicosTitleLabel.Location = new Point(20, 92);
-        quimicosTitleLabel.Name = "quimicosTitleLabel";
-        quimicosTitleLabel.Size = new Size(202, 62);
-        quimicosTitleLabel.TabIndex = 1;
-        quimicosTitleLabel.Text = "Consumo de\r\nQuímicos";
-        quimicosTitleLabel.TextAlign = ContentAlignment.MiddleCenter;
-        //
-        // quimicosDescriptionLabel
-        //
-        quimicosDescriptionLabel.BackColor = Color.Transparent;
-        quimicosDescriptionLabel.Cursor = Cursors.Hand;
-        quimicosDescriptionLabel.Font = new Font("Segoe UI", 9.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        quimicosDescriptionLabel.ForeColor = Color.FromArgb(75, 85, 99);
-        quimicosDescriptionLabel.Location = new Point(20, 156);
-        quimicosDescriptionLabel.Name = "quimicosDescriptionLabel";
-        quimicosDescriptionLabel.Size = new Size(175, 46);
-        quimicosDescriptionLabel.TabIndex = 2;
-        quimicosDescriptionLabel.Text = "Consumo de químicos\r\npor OP / SAP 261.";
-        quimicosDescriptionLabel.TextAlign = ContentAlignment.MiddleCenter;
-        //
-        // quimicosStatusLabel
-        //
-        quimicosStatusLabel.BackColor = Color.FromArgb(220, 252, 231);
-        quimicosStatusLabel.Cursor = Cursors.Hand;
-        quimicosStatusLabel.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        quimicosStatusLabel.ForeColor = Color.FromArgb(22, 163, 74);
-        quimicosStatusLabel.Location = new Point(20, 214);
-        quimicosStatusLabel.Name = "quimicosStatusLabel";
-        quimicosStatusLabel.Size = new Size(82, 28);
-        quimicosStatusLabel.TabIndex = 3;
-        quimicosStatusLabel.Text = "Disponível";
-        quimicosStatusLabel.TextAlign = ContentAlignment.MiddleCenter;
-        //
-        // quimicosShortcutLabel
-        //
-        quimicosShortcutLabel.BackColor = Color.FromArgb(243, 244, 246);
-        quimicosShortcutLabel.Cursor = Cursors.Hand;
-        quimicosShortcutLabel.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        quimicosShortcutLabel.ForeColor = Color.FromArgb(75, 85, 99);
-        quimicosShortcutLabel.Location = new Point(110, 214);
-        quimicosShortcutLabel.Name = "quimicosShortcutLabel";
-        quimicosShortcutLabel.Size = new Size(38, 28);
-        quimicosShortcutLabel.TabIndex = 4;
-        quimicosShortcutLabel.Text = "F3";
-        quimicosShortcutLabel.TextAlign = ContentAlignment.MiddleCenter;
-        //
-        // quimicosArrowLabel
-        //
-        quimicosArrowLabel.BackColor = Color.Transparent;
-        quimicosArrowLabel.Cursor = Cursors.Hand;
-        quimicosArrowLabel.Font = new Font("Segoe UI", 21F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        quimicosArrowLabel.ForeColor = Color.FromArgb(200, 78, 10);
-        quimicosArrowLabel.Location = new Point(190, 207);
-        quimicosArrowLabel.Name = "quimicosArrowLabel";
-        quimicosArrowLabel.Size = new Size(32, 36);
-        quimicosArrowLabel.TabIndex = 5;
-        quimicosArrowLabel.Text = "→";
-        quimicosArrowLabel.TextAlign = ContentAlignment.MiddleCenter;
         //
         // ordensAndamentoCard
         //
@@ -745,7 +351,7 @@ partial class ProcessoProducaoForm
         ordensShortcutLabel.Name = "ordensShortcutLabel";
         ordensShortcutLabel.Size = new Size(38, 28);
         ordensShortcutLabel.TabIndex = 4;
-        ordensShortcutLabel.Text = "F6";
+        ordensShortcutLabel.Text = "F3";
         ordensShortcutLabel.TextAlign = ContentAlignment.MiddleCenter;
         //
         // ordensArrowLabel
@@ -857,7 +463,7 @@ partial class ProcessoProducaoForm
         apontamentosShortcutLabel.Name = "apontamentosShortcutLabel";
         apontamentosShortcutLabel.Size = new Size(38, 28);
         apontamentosShortcutLabel.TabIndex = 4;
-        apontamentosShortcutLabel.Text = "F7";
+        apontamentosShortcutLabel.Text = "F4";
         apontamentosShortcutLabel.TextAlign = ContentAlignment.MiddleCenter;
         //
         // apontamentosArrowLabel
@@ -1109,14 +715,8 @@ partial class ProcessoProducaoForm
         Name = "ProcessoProducaoForm";
         Size = new Size(900, 560);
         contentPanel.ResumeLayout(false);
-        processoSemiAcabadoCard.ResumeLayout(false);
-        semiAcabadoIconPanel.ResumeLayout(false);
         processoProdutoAcabadoCard.ResumeLayout(false);
         processIconPanel.ResumeLayout(false);
-        processoConsumoMaterialCard.ResumeLayout(false);
-        pesagemIconPanel.ResumeLayout(false);
-        processoConsumoQuimicosCard.ResumeLayout(false);
-        quimicosIconPanel.ResumeLayout(false);
         ordensAndamentoCard.ResumeLayout(false);
         ordensIconPanel.ResumeLayout(false);
         entradaProdutoCard.ResumeLayout(false);

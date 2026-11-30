@@ -8,7 +8,7 @@ public sealed class ControleApontamentosTelaTests
     // ---------- Card no menu ----------
 
     [Fact]
-    public void ProcessoProducao_DeveTerCardControleApontamentosComF7()
+    public void ProcessoProducao_DeveTerCardControleApontamentosComF4()
     {
         string designer = LerArquivoProjeto("Tela", "ProcessoProducaoForm.Designer.cs");
 
@@ -18,8 +18,12 @@ public sealed class ControleApontamentosTelaTests
             "apontamentosDescriptionLabel.Text = \"Leitura e controle das\\r\\noperações da ordem de produção.\";",
             designer,
             StringComparison.Ordinal);
-        Assert.Contains("apontamentosShortcutLabel.Text = \"F7\";", designer, StringComparison.Ordinal);
+        // 30/11/2026: tres modulos sairam da tela e os cinco restantes ocupam F1..F5 sem lacuna;
+        // o Apontamentos passou de F7 para F4, e do rodape da segunda linha para a primeira.
+        Assert.Contains("apontamentosShortcutLabel.Text = \"F4\";", designer, StringComparison.Ordinal);
         // Card colocado no slot livre da grade de cards (mesmo tamanho dos demais).
+        // A posicao aqui e a de PROJETO: quem coloca o card na grade final e CompactarCardsVisiveis,
+        // e e o teste do GATE 077 que confere isso com a tela montada.
         Assert.Contains("controleApontamentosCard.Location = new Point(796, 336);", designer, StringComparison.Ordinal);
         Assert.Contains("controleApontamentosCard.Size = new Size(240, 250);", designer, StringComparison.Ordinal);
         Assert.Contains("contentPanel.Controls.Add(controleApontamentosCard);", designer, StringComparison.Ordinal);
@@ -58,7 +62,7 @@ public sealed class ControleApontamentosTelaTests
         Assert.Contains("using Processo.ProcessoControleApontamentosForm form = new();", painel, StringComparison.Ordinal);
         // Permissão + padrão de esconder/restaurar painel.
         Assert.Contains("PermiteAbrirTelaAsync(", painel, StringComparison.Ordinal);
-        Assert.Contains("if (e.KeyCode == Keys.F7 && _currentContentView == _processoProducaoForm)", painel, StringComparison.Ordinal);
+        Assert.Contains("if (e.KeyCode == Keys.F4 && _currentContentView == _processoProducaoForm)", painel, StringComparison.Ordinal);
 
         string abertura = ExtrairMetodo(painel, "private async Task OpenControleApontamentosAsync()");
         Assert.Contains("Hide();", abertura, StringComparison.Ordinal);

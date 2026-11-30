@@ -93,40 +93,84 @@ public sealed class BarraDeTituloTests
     // ------------------------------------------------- as telas que faltavam
 
     /// <summary>
-    /// TODA TELA QUE TEM BOTAO DE FECHAR NO CABECALHO LIGA O REALCE — pelo helper ou pela copia
-    /// antiga que ela ja carregava.
+    /// TODA TELA QUE TEM BOTAO DE FECHAR NO CABECALHO LIGA O REALCE PELO HELPER.
     /// <para>
     /// A lista e VARRIDA do projeto, nao escrita a mao. Uma lista fixa de nomes seria a mesma
     /// doenca que causou o defeito: alguem cria a tela seguinte, ninguem lembra de acrescenta-la, e
     /// alguns meses depois o usuario encontra a tela sem efeito. Assim, tela nova entra na cobranca
     /// sozinha — e tela sem os botoes fica de fora sozinha, porque nela nao ha efeito a aplicar.
     /// </para>
+    /// <para>
+    /// ATE 30/11/2026 A COBRANCA ACEITAVA AS COPIAS PRIVADAS, e o preco apareceu: cada copia
+    /// guardava a cor escrita na epoca, e tres telas foram encontradas pelo usuario, uma a uma,
+    /// acendendo PRETO (36,46,61) sobre o cabecalho laranja — a cor de um cabecalho escuro que nao
+    /// existe mais. Migradas as dez restantes, a cobranca passou a ser "usa o HELPER": a cor sai da
+    /// regra, nao de cada tela.
+    /// </para>
     /// </summary>
     [Fact]
-    public void TodaTelaComBotoesDeJanela_LigaORealce()
+    public void TodaTelaComBotoesDeJanela_LigaORealcePeloHelper()
     {
-        string[] semEfeito =
+        string[] semHelper =
         [
             .. Directory
                 .EnumerateFiles(Path.Combine(RaizProjeto(), "Tela"), "*Form.cs", SearchOption.AllDirectories)
                 .Where(caminho => !caminho.EndsWith(".Designer.cs", StringComparison.Ordinal))
                 .Select(caminho => (Caminho: caminho, Fonte: File.ReadAllText(caminho)))
                 .Where(t => t.Fonte.Contains("closeWindowLabel", StringComparison.Ordinal))
-                // Tres formas valem: o helper novo e as DUAS copias privadas que ja existiam, com
-                // nomes diferentes. Os tres nomes estao aqui porque a cobranca e "a tela TEM
-                // realce", nao "a tela usa o helper" — migrar as que ja funcionam mudaria a cor
-                // literal de cada uma, bem alem do que foi pedido. A terceira copia
-                // (ConfigurarHoverBotaoTitulo) so apareceu porque esta varredura a encontrou; o
-                // levantamento que eu fiz a mao tinha passado por cima dela.
-                .Where(t => !t.Fonte.Contains("BarraDeTituloHelper.AplicarRealceDosBotoes", StringComparison.Ordinal)
-                         && !t.Fonte.Contains("ConfigureTitleButtonHover(", StringComparison.Ordinal)
-                         && !t.Fonte.Contains("ConfigurarHoverBotaoTitulo(", StringComparison.Ordinal))
+                .Where(t => !t.Fonte.Contains("BarraDeTituloHelper.AplicarRealceDosBotoes", StringComparison.Ordinal))
                 .Select(t => Path.GetFileName(t.Caminho))
         ];
 
         Assert.True(
-            semEfeito.Length == 0,
-            $"telas com botoes de janela e SEM realce: {string.Join(", ", semEfeito)}");
+            semHelper.Length == 0,
+            $"telas com botoes de janela que NAO usam o helper: {string.Join(", ", semHelper)}");
+    }
+
+    /// <summary>
+    /// A COPIA PRIVADA NAO PODE VOLTAR, com nenhum dos dois nomes que ela ja teve. Sem isto, nada
+    /// impede alguem de reintroduzir o metodo numa tela nova e cravar a cor de novo — e a tela
+    /// passaria na cobranca acima, porque bastaria ela TAMBEM chamar o helper.
+    /// </summary>
+    [Fact]
+    public void NenhumaTela_TemCopiaPrivadaDoRealce()
+    {
+        string[] comCopia =
+        [
+            .. Directory
+                .EnumerateFiles(Path.Combine(RaizProjeto(), "Tela"), "*.cs", SearchOption.AllDirectories)
+                .Select(caminho => (Caminho: caminho, Fonte: File.ReadAllText(caminho)))
+                .Where(t => t.Fonte.Contains("ConfigureTitleButtonHover", StringComparison.Ordinal)
+                         || t.Fonte.Contains("ConfigurarHoverBotaoTitulo", StringComparison.Ordinal))
+                .Select(t => Path.GetFileName(t.Caminho))
+        ];
+
+        Assert.True(
+            comCopia.Length == 0,
+            $"telas com copia privada do realce: {string.Join(", ", comCopia)}");
+    }
+
+    /// <summary>
+    /// O realce nao pode ser a cor de cabecalho ESCURO numa tela de cabecalho laranja. Era isso que
+    /// o usuario via: (36,46,61) aplicado a mao sobre o #C84E0A.
+    /// </summary>
+    [Fact]
+    public void NenhumaTela_CravaORealceEscuroAMao()
+    {
+        string[] comEscuro =
+        [
+            .. Directory
+                .EnumerateFiles(Path.Combine(RaizProjeto(), "Tela"), "*Form.cs", SearchOption.AllDirectories)
+                .Where(caminho => !caminho.EndsWith(".Designer.cs", StringComparison.Ordinal))
+                .Select(caminho => (Caminho: caminho, Fonte: File.ReadAllText(caminho)))
+                .Where(t => t.Fonte.Contains("closeWindowLabel", StringComparison.Ordinal))
+                .Where(t => t.Fonte.Contains("Color.FromArgb(36, 46, 61)", StringComparison.Ordinal))
+                .Select(t => Path.GetFileName(t.Caminho))
+        ];
+
+        Assert.True(
+            comEscuro.Length == 0,
+            $"telas que cravam o realce escuro a mao: {string.Join(", ", comEscuro)}");
     }
 
     /// <summary>

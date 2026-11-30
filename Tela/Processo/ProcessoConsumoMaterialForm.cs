@@ -444,9 +444,9 @@ public partial class ProcessoConsumoMaterialForm : Form
         maximizeWindowLabel.Click += (_, _) => ToggleWindowState();
         closeWindowLabel.Click += (_, _) => FecharTelaSemValidarOrdem();
 
-        ConfigureTitleButtonHover(minimizeWindowLabel, Color.FromArgb(36, 46, 61));
-        ConfigureTitleButtonHover(maximizeWindowLabel, Color.FromArgb(36, 46, 61));
-        ConfigureTitleButtonHover(closeWindowLabel, Color.FromArgb(200, 78, 10));
+        // 30/11/2026: o realce dos botoes de janela sai do helper, que deriva a cor do cabecalho.
+        Comum.BarraDeTituloHelper.AplicarRealceDosBotoes(
+            customTitleBarPanel, minimizeWindowLabel, maximizeWindowLabel, closeWindowLabel);
     }
 
     private void ReturnToLeituraProducao()
@@ -533,14 +533,6 @@ public partial class ProcessoConsumoMaterialForm : Form
         AutoValidate = AutoValidate.EnableAllowFocusChange;
 
         statusLabel.Text = "Finalize a leitura antes de sair da tela.";
-    }
-
-    private static void ConfigureTitleButtonHover(Label button, Color hoverColor)
-    {
-        Color normalColor = button.BackColor;
-
-        button.MouseEnter += (_, _) => button.BackColor = hoverColor;
-        button.MouseLeave += (_, _) => button.BackColor = normalColor;
     }
 
     private void ConfigureResponsiveSummaryCards()

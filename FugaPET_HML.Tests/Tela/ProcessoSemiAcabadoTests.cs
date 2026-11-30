@@ -10,31 +10,28 @@ namespace FugaPET_HML.Tests.Tela;
 public sealed class ProcessoSemiAcabadoTests
 {
     [Fact]
-    public void ProcessoProducao_DeveExibirModuloSemiAcabadoNaSegundaLinhaComoF5()
+    // 30/11/2026: o modulo saiu da tela de Processo de Producao a pedido do usuario — quem abre o
+    // Semi-Acabado e o Controle de Apontamentos, ja com a OP do contexto. A intencao do teste (o
+    // Semi-Acabado TEM porta de entrada) continua; o que mudou foi qual e a porta.
+    public void ProcessoProducao_NaoTemMaisCardDeSemiAcabado()
     {
         string designer = LerArquivoProjeto("Tela", "ProcessoProducaoForm.Designer.cs");
         string form = LerArquivoProjeto("Tela", "ProcessoProducaoForm.cs");
 
-        Assert.Contains("processoSemiAcabadoCard", designer, StringComparison.Ordinal);
-        Assert.Contains("Produto\\r\\nSemi-Acabado", designer, StringComparison.Ordinal);
-        Assert.Contains("processoSemiAcabadoCard.Location = new Point(28, 336);", designer, StringComparison.Ordinal);
-        Assert.Contains("semiAcabadoShortcutLabel.Text = \"F5\";", designer, StringComparison.Ordinal);
-        Assert.Contains("processShortcutLabel.Text = \"F6\";", designer, StringComparison.Ordinal);
-        Assert.Contains("ordensShortcutLabel.Text = \"F7\";", designer, StringComparison.Ordinal);
-        Assert.Contains("ProcessoSemiAcabadoRequested", form, StringComparison.Ordinal);
-        Assert.Contains("OnProcessoSemiAcabadoClick", form, StringComparison.Ordinal);
+        Assert.DoesNotContain("processoSemiAcabadoCard", designer, StringComparison.Ordinal);
+        Assert.DoesNotContain("processoSemiAcabadoCard", form, StringComparison.Ordinal);
+        Assert.DoesNotContain("ProcessoSemiAcabadoRequested", form, StringComparison.Ordinal);
     }
 
     [Fact]
-    public void PainelInicial_DeveAbrirProcessoSemiAcabadoNoF5()
+    // A porta agora e o Apontamentos, e ele abre a tela JA com a OP do contexto.
+    public void Apontamentos_AbreOSemiAcabadoComOContextoDaOp()
     {
+        string apontamentos = LerArquivoProjeto("Tela", "Processo", "ProcessoControleApontamentosForm.cs");
         string painel = LerArquivoProjeto("Tela", "PainelInicialForm.cs");
 
-        Assert.Contains("view.ProcessoSemiAcabadoRequested += async (_, _) => await OpenProcessoSemiAcabadoAsync();", painel, StringComparison.Ordinal);
-        Assert.Contains("private async Task OpenProcessoSemiAcabadoAsync()", painel, StringComparison.Ordinal);
-        Assert.Contains("using Processo.ProcessoSemiAcabadoForm form = new();", painel, StringComparison.Ordinal);
-        Assert.Contains("if (e.KeyCode == Keys.F5 && _currentContentView == _processoProducaoForm)", painel, StringComparison.Ordinal);
-        Assert.Contains("await OpenProcessoSemiAcabadoAsync();", painel, StringComparison.Ordinal);
+        Assert.Contains("ProcessoSemiAcabadoForm form = new(contexto);", apontamentos, StringComparison.Ordinal);
+        Assert.DoesNotContain("OpenProcessoSemiAcabadoAsync", painel, StringComparison.Ordinal);
     }
 
     [Fact]

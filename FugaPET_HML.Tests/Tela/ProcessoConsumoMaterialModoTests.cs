@@ -53,26 +53,32 @@ public sealed class ProcessoConsumoMaterialModoTests
     }
 
     [Fact]
-    public void ProcessoProducao_DeveExibirModulosMateriaPrimaEQuimicos()
+    // 30/11/2026: os dois modulos sairam da tela de Processo de Producao a pedido do usuario —
+    // quem abre o Consumo agora e o Controle de Apontamentos, ja com a OP do contexto. A intencao
+    // deste teste (os DOIS modos existem e sao roteados separadamente) continua valendo; o que
+    // mudou foi o lugar onde a escolha acontece.
+    public void Consumo_ContinuaComOsDoisModos_RoteadosPeloTipoDeProcesso()
     {
-        string designer = LerArquivoProjeto("Tela", "ProcessoProducaoForm.Designer.cs");
-        string form = LerArquivoProjeto("Tela", "ProcessoProducaoForm.cs");
+        string apontamentos = LerArquivoProjeto("Tela", "Processo", "ProcessoControleApontamentosForm.cs");
 
-        Assert.Contains("processoConsumoMaterialCard", designer, StringComparison.Ordinal);
-        Assert.Contains("Consumo de\\r\\nMatéria-Prima", designer, StringComparison.Ordinal);
-        Assert.Contains("processoConsumoQuimicosCard", designer, StringComparison.Ordinal);
-        Assert.Contains("Consumo de\\r\\nQuímicos", designer, StringComparison.Ordinal);
-        Assert.Contains("ProcessoConsumoQuimicosRequested", form, StringComparison.Ordinal);
+        Assert.Contains(
+            "TipoProcessoOperacao.ConsumoMateriaPrima => AbrirConsumo(contexto, ModoConsumoMaterial.MateriaPrima)",
+            apontamentos,
+            StringComparison.Ordinal);
+        Assert.Contains(
+            "TipoProcessoOperacao.ConsumoQuimicos => AbrirConsumo(contexto, ModoConsumoMaterial.Quimico)",
+            apontamentos,
+            StringComparison.Ordinal);
     }
 
     [Fact]
-    public void PainelInicial_DeveAbrirConsumoNoModoCorreto()
+    // Mesma intencao de antes, no lugar novo: a tela do Consumo recebe o MODO, nao o descobre.
+    public void Consumo_RecebeOModoDeQuemOAbre()
     {
-        string painel = LerArquivoProjeto("Tela", "PainelInicialForm.cs");
+        string apontamentos = LerArquivoProjeto("Tela", "Processo", "ProcessoControleApontamentosForm.cs");
 
-        Assert.Contains("ProcessoConsumoMaterialRequested += async (_, _) => await OpenProcessoConsumoMaterialAsync(global::FugaPET_HML.Modelo.Processo.ModoConsumoMaterial.MateriaPrima)", painel, StringComparison.Ordinal);
-        Assert.Contains("ProcessoConsumoQuimicosRequested += async (_, _) => await OpenProcessoConsumoMaterialAsync(global::FugaPET_HML.Modelo.Processo.ModoConsumoMaterial.Quimico)", painel, StringComparison.Ordinal);
-        Assert.Contains("Processo.ProcessoConsumoMaterialForm form = new(modo);", painel, StringComparison.Ordinal);
+        Assert.Contains("AbrirConsumo(ContextoApontamentoProcesso contexto, ModoConsumoMaterial modo)", apontamentos, StringComparison.Ordinal);
+        Assert.Contains("ProcessoConsumoMaterialForm form = new(modo, contexto);", apontamentos, StringComparison.Ordinal);
     }
 
     [Fact]

@@ -296,12 +296,11 @@ public sealed class EntradaSeparacaoModo241Tests
         // TEST_13: card de Químicos oculto (não navegável).
         Assert.Contains("entradaQuimicosCard.Visible = false", designer, StringComparison.Ordinal);
 
-        Assert.Contains("pesagemShortcutLabel.Text = \"F2\"", designer, StringComparison.Ordinal);
-        Assert.Contains("quimicosShortcutLabel.Text = \"F3\"", designer, StringComparison.Ordinal);
-        Assert.Contains("semiAcabadoShortcutLabel.Text = \"F4\"", designer, StringComparison.Ordinal);
-        Assert.Contains("processShortcutLabel.Text = \"F5\"", designer, StringComparison.Ordinal);
-        Assert.Contains("ordensShortcutLabel.Text = \"F6\"", designer, StringComparison.Ordinal);
-        Assert.Contains("apontamentosShortcutLabel.Text = \"F7\"", designer, StringComparison.Ordinal);
+        // 30/11/2026: Consumo (MP e Quimicos) e Semi-Acabado sairam desta tela — quem os chama e o
+        // Controle de Apontamentos. Os cinco que ficaram ocupam F1..F5 sem lacuna (GATE 077).
+        Assert.Contains("processShortcutLabel.Text = \"F2\"", designer, StringComparison.Ordinal);
+        Assert.Contains("ordensShortcutLabel.Text = \"F3\"", designer, StringComparison.Ordinal);
+        Assert.Contains("apontamentosShortcutLabel.Text = \"F4\"", designer, StringComparison.Ordinal);
 
         Assert.Contains("EntradaMateriaPrimaRequested", form, StringComparison.Ordinal);
     }
@@ -321,11 +320,9 @@ public sealed class EntradaSeparacaoModo241Tests
 
         // TEST_12: F1 abre a porta única (default = RecebimentoMercadoria).
         AssertAtalhoProcesso(painel, "F1", "OpenProcessoEntradaProdutoAsync()");
-        AssertAtalhoProcesso(painel, "F2", "OpenProcessoConsumoMaterialAsync()");
-        AssertAtalhoProcesso(painel, "F3", "OpenProcessoConsumoMaterialAsync(global::FugaPET_HML.Modelo.Processo.ModoConsumoMaterial.Quimico)");
-        AssertAtalhoProcesso(painel, "F4", "OpenProcessoSemiAcabadoAsync()");
-        AssertAtalhoProcesso(painel, "F5", "OpenProcessoProdutoAcabadoAsync()");
-        AssertAtalhoProcesso(painel, "F6", "OpenConsultaOrdemProducaoAsync()");
+        AssertAtalhoProcesso(painel, "F2", "OpenProcessoProdutoAcabadoAsync()");
+        AssertAtalhoProcesso(painel, "F3", "OpenConsultaOrdemProducaoAsync()");
+        AssertAtalhoProcesso(painel, "F4", "OpenControleApontamentosAsync()");
     }
 
     // ---- Ajuste 6/9/12/14: controller classifica/filtra/bloqueia sem quebrar 23.1/payload ----

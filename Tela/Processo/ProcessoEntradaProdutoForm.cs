@@ -821,9 +821,9 @@ public partial class ProcessoEntradaProdutoForm : Form
         maximizeWindowLabel.Click += (_, _) => ToggleWindowState();
         closeWindowLabel.Click += (_, _) => Close();
 
-        ConfigureTitleButtonHover(minimizeWindowLabel, Color.FromArgb(160, 55, 5));
-        ConfigureTitleButtonHover(maximizeWindowLabel, Color.FromArgb(160, 55, 5));
-        ConfigureTitleButtonHover(closeWindowLabel, Color.FromArgb(160, 55, 5));
+        // 30/11/2026: o realce dos botoes de janela sai do helper, que deriva a cor do cabecalho.
+        Comum.BarraDeTituloHelper.AplicarRealceDosBotoes(
+            customTitleBarPanel, minimizeWindowLabel, maximizeWindowLabel, closeWindowLabel);
     }
 
     private void AtualizarEstadoVisualLocal(EstadoVisualLocalEntrada estado, string detalhe)
@@ -985,14 +985,6 @@ public partial class ProcessoEntradaProdutoForm : Form
 
     private bool PodeAtualizarTela()
         => !IsDisposed && !Disposing && !_fechamentoTelaCts.IsCancellationRequested;
-
-    private static void ConfigureTitleButtonHover(Label button, Color hoverColor)
-    {
-        Color normalColor = button.BackColor;
-
-        button.MouseEnter += (_, _) => button.BackColor = hoverColor;
-        button.MouseLeave += (_, _) => button.BackColor = normalColor;
-    }
 
     private void ConfigureResponsiveSummaryCards()
     {

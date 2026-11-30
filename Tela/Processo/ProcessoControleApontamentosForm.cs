@@ -176,9 +176,9 @@ public partial class ProcessoControleApontamentosForm : Form
         maximizeWindowLabel.Click += (_, _) => AlternarEstadoJanela();
         closeWindowLabel.Click += CloseWindowLabel_Click;
 
-        ConfigurarHoverBotaoTitulo(minimizeWindowLabel, Color.FromArgb(36, 46, 61));
-        ConfigurarHoverBotaoTitulo(maximizeWindowLabel, Color.FromArgb(36, 46, 61));
-        ConfigurarHoverBotaoTitulo(closeWindowLabel, Color.FromArgb(200, 78, 10));
+        // 30/11/2026: o realce dos botoes de janela sai do helper, que deriva a cor do cabecalho.
+        Comum.BarraDeTituloHelper.AplicarRealceDosBotoes(
+            customTitleBarPanel, minimizeWindowLabel, maximizeWindowLabel, closeWindowLabel);
     }
 
     private void CustomTitleBar_MouseDown(object? sender, MouseEventArgs e)
@@ -197,13 +197,6 @@ public partial class ProcessoControleApontamentosForm : Form
         => WindowState = WindowState == FormWindowState.Maximized
             ? FormWindowState.Normal
             : FormWindowState.Maximized;
-
-    private static void ConfigurarHoverBotaoTitulo(Label botao, Color corHover)
-    {
-        Color corNormal = botao.BackColor;
-        botao.MouseEnter += (_, _) => botao.BackColor = corHover;
-        botao.MouseLeave += (_, _) => botao.BackColor = corNormal;
-    }
 
     private void CloseWindowLabel_Click(object? sender, EventArgs e)
     {

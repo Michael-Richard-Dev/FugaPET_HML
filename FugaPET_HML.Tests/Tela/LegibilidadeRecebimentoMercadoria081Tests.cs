@@ -289,12 +289,23 @@ public sealed class LegibilidadeRecebimentoMercadoria081Tests
     [Fact]
     public void Tela_BotoesJanelaUsamMesmoHoverLaranjaEscuro()
     {
+        // 30/11/2026: a tela passou a ligar o realce pelo BarraDeTituloHelper, junto com as outras
+        // nove que ainda tinham copia privada. A COR exigida aqui nao mudou — o helper devolve
+        // exatamente (160,55,5) para cabecalho laranja, e e isso que este teste sempre quis
+        // garantir. O que deixou de ser cobrado e a FORMA de escrever as tres chamadas.
         string src = FonteTela();
-        const string hover = "Color.FromArgb(160, 55, 5)";
 
-        Assert.Contains($"ConfigureTitleButtonHover(minimizeWindowLabel, {hover});", src, StringComparison.Ordinal);
-        Assert.Contains($"ConfigureTitleButtonHover(maximizeWindowLabel, {hover});", src, StringComparison.Ordinal);
-        Assert.Contains($"ConfigureTitleButtonHover(closeWindowLabel, {hover});", src, StringComparison.Ordinal);
+        Assert.Contains(
+            "BarraDeTituloHelper.AplicarRealceDosBotoes(",
+            src,
+            StringComparison.Ordinal);
+        Assert.Contains("minimizeWindowLabel, maximizeWindowLabel, closeWindowLabel", src, StringComparison.Ordinal);
+
+        Assert.Equal(
+            Color.FromArgb(160, 55, 5).ToArgb(),
+            FugaPET_HML.Tela.Comum.BarraDeTituloHelper
+                .RealceParaCabecalho(Color.FromArgb(200, 78, 10))
+                .ToArgb());
     }
 
     [Fact] // TEST_18: status SAP destacado (badge preenchido + texto branco).

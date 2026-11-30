@@ -95,7 +95,11 @@ public sealed class ProcessoProducaoCartoesTests
     public void TodoLadrilho_UsaATintaLaranja()
         => ComATelaMontada(cartoes =>
         {
-            Assert.True(cartoes.Count >= 9, $"a tela deveria ter ao menos 9 cartoes e tem {cartoes.Count}");
+            // 30/11/2026: a tela tinha 9 cartoes (8 visiveis + Entrada de Quimicos oculto). Consumo de
+            // Materia-Prima, Consumo de Quimicos e Semi-Acabado sairam — quem os chama e o Controle de
+            // Apontamentos. O piso acompanha o numero real; ele existe para garantir que a varredura
+            // esta olhando alguma coisa, nao para congelar a quantidade.
+            Assert.True(cartoes.Count >= 6, $"a tela deveria ter ao menos 6 cartoes e tem {cartoes.Count}");
 
             foreach ((Control cartao, Label titulo, Label _, Label[] _) in cartoes)
             {
@@ -120,7 +124,7 @@ public sealed class ProcessoProducaoCartoesTests
                 .SelectMany(c => c.Rodape)
                 .Where(r => r.Text.Trim() is "→" or "➔" or "->")];
 
-            Assert.True(setas.Length >= 9, $"deveria haver ao menos 9 setas e ha {setas.Length}");
+            Assert.True(setas.Length >= 6, $"deveria haver ao menos 6 setas e ha {setas.Length}");
             Assert.All(setas, seta => Assert.Equal(LaranjaEscuro.ToArgb(), seta.ForeColor.ToArgb()));
         });
 
