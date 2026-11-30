@@ -45,13 +45,9 @@ partial class PerfilAcessoForm
     private DataGridView profilesDataGridView;
     private TextBox searchTextBox;
     private Button novoPerfilButton;
-    private Button duplicarButton;
     private RoundedPanel novoPerfilButtonPanel;
     private Label novoPerfilIconLabel;
     private Label novoPerfilTextLabel;
-    private RoundedPanel duplicarButtonPanel;
-    private Label duplicarIconLabel;
-    private Label duplicarTextLabel;
     private Label profilesFooterLabel;
     private Label detailsTitleIconLabel;
     private Label detailsTitleLabel;
@@ -143,9 +139,6 @@ partial class PerfilAcessoForm
         bodyLayout = new TableLayoutPanel();
         profilesCard = new RoundedPanel();
         profilesCheckMarkLabel = new Label();
-        duplicarButtonPanel = new RoundedPanel();
-        duplicarIconLabel = new Label();
-        duplicarTextLabel = new Label();
         novoPerfilButtonPanel = new RoundedPanel();
         novoPerfilIconLabel = new Label();
         novoPerfilTextLabel = new Label();
@@ -241,7 +234,6 @@ partial class PerfilAcessoForm
         usuariosInputPanel = new RoundedPanel();
         usuariosTextBox = new TextBox();
         novoPerfilButton = new Button();
-        duplicarButton = new Button();
         profilesDataGridView = new DataGridView();
         dataGridViewTextBoxColumn1 = new DataGridViewTextBoxColumn();
         dataGridViewTextBoxColumn2 = new DataGridViewTextBoxColumn();
@@ -261,7 +253,6 @@ partial class PerfilAcessoForm
         contentLayout.SuspendLayout();
         bodyLayout.SuspendLayout();
         profilesCard.SuspendLayout();
-        duplicarButtonPanel.SuspendLayout();
         novoPerfilButtonPanel.SuspendLayout();
         profilesSearchPanel.SuspendLayout();
         profilesTablePanel.SuspendLayout();
@@ -358,7 +349,6 @@ partial class PerfilAcessoForm
         profilesCard.BackColor = Color.Transparent;
         profilesCard.BorderColor = Color.FromArgb(226, 232, 240);
         profilesCard.Controls.Add(profilesCheckMarkLabel);
-        profilesCard.Controls.Add(duplicarButtonPanel);
         profilesCard.Controls.Add(novoPerfilButtonPanel);
         profilesCard.Controls.Add(profilesSearchPanel);
         profilesCard.Controls.Add(profilesTablePanel);
@@ -383,45 +373,6 @@ partial class PerfilAcessoForm
         profilesCheckMarkLabel.TabIndex = 7;
         profilesCheckMarkLabel.Text = "✓";
         profilesCheckMarkLabel.TextAlign = ContentAlignment.MiddleCenter;
-        // 
-        // duplicarButtonPanel
-        // 
-        duplicarButtonPanel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        duplicarButtonPanel.BackColor = Color.Transparent;
-        duplicarButtonPanel.BorderColor = Color.FromArgb(203, 213, 225);
-        duplicarButtonPanel.BorderRadius = 4;
-        duplicarButtonPanel.Controls.Add(duplicarIconLabel);
-        duplicarButtonPanel.Controls.Add(duplicarTextLabel);
-        duplicarButtonPanel.Location = new Point(296, 18);
-        duplicarButtonPanel.Name = "duplicarButtonPanel";
-        duplicarButtonPanel.ShadowBlur = 0;
-        duplicarButtonPanel.ShadowOffsetY = 0;
-        duplicarButtonPanel.Size = new Size(99, 27);
-        duplicarButtonPanel.TabIndex = 4;
-        // 
-        // duplicarIconLabel
-        // 
-        duplicarIconLabel.BackColor = Color.Transparent;
-        duplicarIconLabel.Font = new Font("Segoe MDL2 Assets", 9F);
-        duplicarIconLabel.ForeColor = Color.FromArgb(15, 23, 42);
-        duplicarIconLabel.Location = new Point(8, 4);
-        duplicarIconLabel.Name = "duplicarIconLabel";
-        duplicarIconLabel.Size = new Size(18, 21);
-        duplicarIconLabel.TabIndex = 0;
-        duplicarIconLabel.Text = "";
-        duplicarIconLabel.TextAlign = ContentAlignment.MiddleCenter;
-        // 
-        // duplicarTextLabel
-        // 
-        duplicarTextLabel.BackColor = Color.Transparent;
-        duplicarTextLabel.Font = new Font("Segoe UI", 7.5F, FontStyle.Bold);
-        duplicarTextLabel.ForeColor = Color.FromArgb(15, 23, 42);
-        duplicarTextLabel.Location = new Point(29, 3);
-        duplicarTextLabel.Name = "duplicarTextLabel";
-        duplicarTextLabel.Size = new Size(51, 21);
-        duplicarTextLabel.TabIndex = 1;
-        duplicarTextLabel.Text = "Duplicar";
-        duplicarTextLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // novoPerfilButtonPanel
         // 
@@ -587,6 +538,10 @@ partial class PerfilAcessoForm
         detailsCard.Controls.Add(descricaoInputPanel);
         detailsCard.Controls.Add(situacaoInputPanel);
         detailsCard.Controls.Add(detailsTopDividerLabel);
+        // As acoes moram no rodape do cartao de DADOS (como no Cadastro de Usuario).
+        detailsCard.Controls.Add(salvarButton);
+        detailsCard.Controls.Add(novoButton);
+        detailsCard.Controls.Add(excluirButton);
         detailsCard.Controls.Add(situacaoLabel);
         detailsCard.Dock = DockStyle.Fill;
         detailsCard.Location = new Point(423, 0);
@@ -752,9 +707,6 @@ partial class PerfilAcessoForm
         summaryCard.Controls.Add(summaryUsuariosValueLabel);
         summaryCard.Controls.Add(summaryTipIconLabel);
         summaryCard.Controls.Add(summaryTipTextLabel);
-        summaryCard.Controls.Add(salvarButton);
-        summaryCard.Controls.Add(novoButton);
-        summaryCard.Controls.Add(excluirButton);
         summaryCard.Dock = DockStyle.Fill;
         summaryCard.Location = new Point(995, 3);
         summaryCard.Name = "summaryCard";
@@ -1600,20 +1552,6 @@ partial class PerfilAcessoForm
         novoPerfilButton.Text = "＋  Novo Perfil";
         novoPerfilButton.UseVisualStyleBackColor = false;
         // 
-        // duplicarButton
-        // 
-        duplicarButton.BackColor = Color.White;
-        duplicarButton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
-        duplicarButton.FlatStyle = FlatStyle.Flat;
-        duplicarButton.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
-        duplicarButton.ForeColor = Color.FromArgb(15, 23, 42);
-        duplicarButton.Location = new Point(323, 18);
-        duplicarButton.Name = "duplicarButton";
-        duplicarButton.Size = new Size(92, 28);
-        duplicarButton.TabIndex = 3;
-        duplicarButton.Text = "⧉  Duplicar";
-        duplicarButton.UseVisualStyleBackColor = false;
-        // 
         // profilesDataGridView
         // 
         profilesDataGridView.AllowUserToAddRows = false;
@@ -1815,7 +1753,6 @@ partial class PerfilAcessoForm
         contentLayout.ResumeLayout(false);
         bodyLayout.ResumeLayout(false);
         profilesCard.ResumeLayout(false);
-        duplicarButtonPanel.ResumeLayout(false);
         novoPerfilButtonPanel.ResumeLayout(false);
         profilesSearchPanel.ResumeLayout(false);
         profilesSearchPanel.PerformLayout();

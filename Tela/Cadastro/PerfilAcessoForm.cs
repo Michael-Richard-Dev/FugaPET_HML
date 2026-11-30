@@ -609,18 +609,15 @@ public partial class PerfilAcessoForm : Form
         profilesCheckMarkLabel.Font = new Font("Segoe UI Symbol", Math.Max(12F, 14F * Math.Min(scaleX, scaleY)), FontStyle.Bold);
         profilesCheckMarkLabel.TextAlign = ContentAlignment.MiddleCenter;
 
-        LayoutProfilesTitleLabel(profilesTitleLabel, profilesCheckMarkLabel.Right, duplicarButtonPanel.Left, scaleX, scaleY);
-
+        // 30/11/2026: o "Duplicar" saiu da tela a pedido do usuario. "Novo Perfil" assume a ponta
+        // direita, que era dele, em vez de ficar flutuando no meio do vao que sobrou.
         int buttonTop = Scale(18, scaleY);
         int buttonHeight = Scale(27, scaleY);
-        int duplicarWidth = Scale(99, scaleX);
         int novoWidth = Scale(99, scaleX);
-        int gap = Scale(22, scaleX);
 
-        SetBounds(duplicarButtonPanel, profilesCard.Width - rightMargin - duplicarWidth, buttonTop, duplicarWidth, buttonHeight);
-        SetBounds(novoPerfilButtonPanel, duplicarButtonPanel.Left - gap - novoWidth, buttonTop, novoWidth, buttonHeight);
+        SetBounds(novoPerfilButtonPanel, profilesCard.Width - rightMargin - novoWidth, buttonTop, novoWidth, buttonHeight);
+        LayoutProfilesTitleLabel(profilesTitleLabel, profilesCheckMarkLabel.Right, novoPerfilButtonPanel.Left, scaleX, scaleY);
         LayoutToolbarButton(novoPerfilButtonPanel, novoPerfilIconLabel, novoPerfilTextLabel, scaleX, scaleY, "\uE710");
-        LayoutToolbarButton(duplicarButtonPanel, duplicarIconLabel, duplicarTextLabel, scaleX, scaleY, "\uE8C8");
 
         SetBounds(profilesSearchPanel, leftMargin, Scale(60, scaleY), profilesCard.Width - leftMargin - rightMargin, Scale(34, scaleY));
         LayoutProfilesSearchPanel(profilesSearchPanel, profilesSearchIconLabel, searchTextBox, scaleX, scaleY);
@@ -785,6 +782,31 @@ public partial class PerfilAcessoForm : Form
 
         SetBounds(detailsTopDividerLabel, Scale(24, scaleX), Scale(242, scaleY), Math.Max(1, Scale(506, scaleX)), Scale(1, scaleY));
         detailsTopDividerLabel.SendToBack();
+
+        // A BARRA DE ACOES NO RODAPE DESTE CARTAO.
+        // 30/11/2026, a pedido do usuario e no mesmo desenho do Cadastro de Usuario: as acoes moravam
+        // no cartao de RESUMO, que agora fica so com a informacao do perfil. So os botoes VISIVEIS
+        // entram na conta — a tela mostra "Salvar" OU "Editar/Excluir", conforme o modo, e os que
+        // aparecem se redistribuem em vez de deixar buraco na faixa.
+        List<Button> acoes = [];
+        if (salvarButton.Visible) { acoes.Add(salvarButton); }
+        if (novoButton.Visible) { acoes.Add(novoButton); }
+        if (excluirButton.Visible) { acoes.Add(excluirButton); }
+
+        if (acoes.Count > 0)
+        {
+            int alturaDaAcao = Math.Max(34, Scale(40, scaleY));
+            int folgaDaAcao = Scale(12, scaleX);
+            int larguraDaAcao = Math.Max(90, (cardInnerWidth - (folgaDaAcao * (acoes.Count - 1))) / acoes.Count);
+            int topoDasAcoes = detailsCard.Height - alturaDaAcao - Scale(24, scaleY);
+
+            for (int i = 0; i < acoes.Count; i++)
+            {
+                ApplyScaledFont(acoes[i], 8F, contentScale, 8F, 11F);
+                SetBounds(acoes[i], leftMargin + (i * (larguraDaAcao + folgaDaAcao)), topoDasAcoes, larguraDaAcao, alturaDaAcao);
+                acoes[i].BringToFront();
+            }
+        }
     }
 
     private void LayoutSummaryCard()
@@ -831,12 +853,6 @@ public partial class PerfilAcessoForm : Form
         ApplyScaledFont(summaryUsuariosCaptionLabel, 8.5F, contentScale, 8.5F, 11.5F);
         ApplyScaledFont(summaryUsuariosValueLabel, 8.5F, contentScale, 8.5F, 12F);
         ApplyScaledFont(summaryTipTextLabel, 8.5F, contentScale, 8.5F, 11.5F);
-        ApplyScaledFont(salvarButton, 8F, contentScale, 8F, 11F);
-        ApplyScaledFont(novoButton, 8F, contentScale, 8F, 11F);
-        //ApplyScaledFont(duplicarPerfilButton, 8F, contentScale, 8F, 11F);
-        ApplyScaledFont(excluirButton, 8F, contentScale, 8F, 11F);
-        //ApplyScaledFont(voltarButton, 8F, contentScale, 8F, 11F);
-
         //SetBounds(summaryTitleIconLabel, Scale(20, scaleX), Scale(18, scaleY), iconSize, iconSize);
         SetBounds(summaryTitleLabel, Scale(54, scaleX), Scale(19, scaleY), Scale(180, scaleX), titleHeight);
         SetBounds(summaryDividerLabel, Scale(26, scaleX), Scale(56, scaleY), dividerWidth, Scale(1, scaleY));
@@ -864,11 +880,8 @@ public partial class PerfilAcessoForm : Form
         SetBounds(summaryTipIconLabel, innerLeft, Scale(348, scaleY), iconSize, iconSize);
         SetBounds(summaryTipTextLabel, textLeft, Scale(348, scaleY), Math.Max(180, summaryCard.Width - Scale(98, scaleX)), Math.Max(32, Scale(48, scaleY)));
 
-        SetBounds(salvarButton, buttonX, Scale(402, scaleY), buttonWidth, buttonHeight);
-        SetBounds(novoButton, buttonX, Scale(434, scaleY), buttonWidth, buttonHeight);
-        //SetBounds(duplicarPerfilButton, buttonX, Scale(440, scaleY), buttonWidth, buttonHeight);
-        SetBounds(excluirButton, buttonX, Scale(466, scaleY), buttonWidth, buttonHeight);
-        //SetBounds(voltarButton, buttonX, Scale(504, scaleY), buttonWidth, buttonHeight);
+        // 30/11/2026: os botoes de acao sairam DESTE cartao e foram para o rodape do cartao de
+        // DADOS, como no Cadastro de Usuario. Aqui fica so o resumo do perfil selecionado.
     }
 
     private static void LayoutDetailsQuickButton(RoundedPanel buttonPanel, Label iconLabel, Label textLabel, float contentScale)
@@ -1164,6 +1177,10 @@ public partial class PerfilAcessoForm : Form
         salvarButton.Visible = modo == ModoAcaoBotoes.SomenteSalvar && podeCriar;
         novoButton.Visible = modo == ModoAcaoBotoes.EditarExcluir && podeEditar;
         excluirButton.Visible = modo == ModoAcaoBotoes.EditarExcluir && podeExcluir;
+
+        // A BARRA DE ACOES SE REFAZ: com um botao a mais ou a menos os demais se redistribuem, em
+        // vez de deixar um buraco do tamanho do que sumiu no meio da faixa.
+        LayoutDetailsCard();
     }
 
     private enum ModoAcaoBotoes
