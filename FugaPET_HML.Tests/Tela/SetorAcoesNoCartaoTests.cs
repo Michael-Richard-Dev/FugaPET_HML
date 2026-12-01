@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace FugaPET_HML.Tests.Tela;
 
 /// <summary>
@@ -91,6 +93,32 @@ public sealed class SetorAcoesNoCartaoTests
 
         Assert.Contains(conta, setor, StringComparison.Ordinal);
         Assert.Contains(conta, perfil, StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// O RÓTULO NO MESMO FORMATO DA TELA DE REFERÊNCIA.
+    /// <para>
+    /// 01/12/2026: depois de mover os botões, o usuário mandou o print do Perfil de Acesso e disse
+    /// "a tela do setor não está". Faltava isto: o Setor empurrava a tecla para a direita com uma
+    /// fileira de espaços — sobra de quando o botão ocupava a largura inteira do cartão de resumo.
+    /// Num botão de um quarto da largura, aquilo vira texto cortado no meio.
+    /// </para>
+    /// </summary>
+    [Fact]
+    public void Rotulos_AnunciamATeclaEntreParenteses()
+    {
+        string designer = Fonte("SetorForm.Designer.cs");
+        string form = Fonte("SetorForm.cs");
+
+        Assert.Contains("\"Salvar Setor (F5)\"", designer, StringComparison.Ordinal);
+        Assert.Contains("\"Salvar Alterações (F6)\"", designer, StringComparison.Ordinal);
+        Assert.Contains("\"Inativar Setor (F8)\"", designer, StringComparison.Ordinal);
+        Assert.Contains("\"Reativar Setor (F8)\"", form, StringComparison.Ordinal);
+
+        // E a fileira de espaços não pode voltar por nenhum dos dois arquivos.
+        Regex espacos = new("\\.Text = \"[^\"]*  +F\\d\"");
+        Assert.DoesNotMatch(espacos, designer);
+        Assert.DoesNotMatch(espacos, form);
     }
 
     /// <summary>Trecho da fonte a partir da assinatura até a próxima declaração de membro.</summary>

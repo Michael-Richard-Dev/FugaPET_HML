@@ -746,7 +746,7 @@ partial class SetorForm
         salvarButton.Name = "salvarButton";
         salvarButton.Size = new Size(280, 28);
         salvarButton.TabIndex = 20;
-        salvarButton.Text = "Salvar Setor              F5";
+        salvarButton.Text = "Salvar Setor (F5)";
         salvarButton.UseVisualStyleBackColor = false;
         // 
         // BtnEditar
@@ -760,7 +760,7 @@ partial class SetorForm
         BtnEditar.Name = "BtnEditar";
         BtnEditar.Size = new Size(280, 28);
         BtnEditar.TabIndex = 21;
-        BtnEditar.Text = "Salvar Alterações          F6";
+        BtnEditar.Text = "Salvar Alterações (F6)";
         BtnEditar.UseVisualStyleBackColor = false;
         // 
         // excluirButton
@@ -774,7 +774,7 @@ partial class SetorForm
         excluirButton.Name = "excluirButton";
         excluirButton.Size = new Size(280, 28);
         excluirButton.TabIndex = 22;
-        excluirButton.Text = "Inativar Setor             F8";
+        excluirButton.Text = "Inativar Setor (F8)";
         excluirButton.UseVisualStyleBackColor = false;
         // 
         // footerBar

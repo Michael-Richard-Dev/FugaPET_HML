@@ -1118,7 +1118,7 @@ public partial class SetorForm : Form
 
         salvarButton.Visible = modo == ModoAcaoBotoes.SomenteSalvar && podeCriar;
         BtnEditar.Visible = modo == ModoAcaoBotoes.EditarExcluir && podeEditar;
-        BtnEditar.Text = "Salvar Alterações          F6";
+        BtnEditar.Text = "Salvar Alterações (F6)";
 
         // Botao unico de status: alterna entre Inativar (setor ativo) e Reativar (setor inativo).
         if (modo == ModoAcaoBotoes.EditarExcluir)
@@ -1127,13 +1127,13 @@ public partial class SetorForm : Form
             bool ativo = selecionado?.SituacaoSetor ?? true;
             if (ativo)
             {
-                excluirButton.Text = "Inativar Setor            F8";
+                excluirButton.Text = "Inativar Setor (F8)";
                 excluirButton.ForeColor = Color.FromArgb(200, 78, 10);
                 excluirButton.Visible = podeExcluir;
             }
             else
             {
-                excluirButton.Text = "Reativar Setor            F8";
+                excluirButton.Text = "Reativar Setor (F8)";
                 excluirButton.ForeColor = Color.FromArgb(22, 163, 74);
                 excluirButton.Visible = podeEditar;
             }
