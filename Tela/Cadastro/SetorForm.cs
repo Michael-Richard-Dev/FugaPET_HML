@@ -688,9 +688,6 @@ public partial class SetorForm : Form
         int textLeft = Scale(74, scaleX);
         int labelWidth = Math.Max(160, summaryCard.Width - Scale(98, scaleX));
         int dividerWidth = Math.Max(120, summaryCard.Width - Scale(52, scaleX));
-        int buttonX = Scale(24, scaleX);
-        int buttonWidth = Math.Max(220, summaryCard.Width - Scale(48, scaleX));
-        int buttonHeight = Math.Max(28, Scale(28, scaleY));
         int iconSize = Math.Max(32, Scale(32, scaleX));
         int titleHeight = Math.Max(24, Scale(24, scaleY));
 
@@ -700,9 +697,6 @@ public partial class SetorForm : Form
         summarySituacaoCaptionLabel.Font = new Font("Segoe UI", Math.Clamp(8.5F * contentScale, 8.5F, 11.5F));
         summarySituacaoValueLabel.Font = new Font("Segoe UI", Math.Clamp(8.5F * contentScale, 8.5F, 12F), FontStyle.Bold);
         tipTextLabel.Font = new Font("Segoe UI", Math.Clamp(9F * contentScale, 8.5F, 12F));
-        salvarButton.Font = new Font("Segoe UI", Math.Clamp(8F * contentScale, 8F, 11F), FontStyle.Bold);
-        BtnEditar.Font = new Font("Segoe UI", Math.Clamp(8F * contentScale, 8F, 11F), FontStyle.Bold);
-        excluirButton.Font = new Font("Segoe UI", Math.Clamp(8F * contentScale, 8F, 11F), FontStyle.Bold);
 
         SetBounds(summaryTitleIconLabel, Scale(20, scaleX), Scale(18, scaleY), iconSize, iconSize);
         SetBounds(summaryTitleLabel, Scale(52, scaleX), Scale(20, scaleY), Scale(200, scaleX), titleHeight);
@@ -723,10 +717,6 @@ public partial class SetorForm : Form
         SetBounds(summarySituacaoValueLabel, textLeft, Scale(152, scaleY), labelWidth, titleHeight);
 
         SetBounds(tipTextLabel, textLeft, dataLabelY, Math.Max(180, summaryCard.Width - Scale(98, scaleX)), Math.Max(22, Scale(24, scaleY)));
-
-        SetBounds(salvarButton, buttonX, Scale(402, scaleY), buttonWidth, buttonHeight);
-        SetBounds(BtnEditar, buttonX, Scale(434, scaleY), buttonWidth, buttonHeight);
-        SetBounds(excluirButton, buttonX, Scale(466, scaleY), buttonWidth, buttonHeight);
 
         ReaplicarProtecaoDeAltura(summaryCard);
     }
@@ -805,6 +795,37 @@ public partial class SetorForm : Form
         SetBounds(descricaoTextBox, Scale(12, scaleX), Scale(10, scaleY), Math.Max(120, cardInnerWidth - Scale(24, scaleX)), Math.Max(60, descricaoInputH - Scale(30, scaleY)));
 
         SetBounds(detailsTopDividerLabel, col1, descricaoInputPanel.Bottom + Scale(12, scaleY), cardInnerWidth, 1);
+
+        // A BARRA DE ACOES NO RODAPE DESTE CARTAO.
+        // 01/12/2026, a pedido do usuario e no mesmo desenho do Cadastro de Usuario e do Perfil de
+        // Acesso: as acoes moravam EMPILHADAS no cartao de RESUMO, que agora fica so com a
+        // informacao do setor. So os botoes VISIVEIS entram na conta, e eles se redistribuem em vez
+        // de deixar buraco na faixa.
+        List<Button> acoes = [];
+        if (salvarButton.Visible) { acoes.Add(salvarButton); }
+        if (BtnEditar.Visible) { acoes.Add(BtnEditar); }
+        if (excluirButton.Visible) { acoes.Add(excluirButton); }
+
+        if (acoes.Count > 0)
+        {
+            // A FAIXA TEM SEMPRE QUATRO COLUNAS, como nas telas irmas. Dividindo pelo numero de
+            // botoes VISIVEIS, dois deles esticariam e ocupariam meia tela cada; com quatro colunas
+            // fixas o botao sai do mesmo tamanho aqui e la, e a coluna que sobra fica vazia.
+            const int ColunasDaFaixa = 4;
+
+            int alturaDaAcao = Math.Max(34, Scale(40, scaleY));
+            int folgaDaAcao = Scale(12, scaleX);
+            int larguraDaAcao = Math.Max(90, (cardInnerWidth - (folgaDaAcao * (ColunasDaFaixa - 1))) / ColunasDaFaixa);
+            int topoDasAcoes = detailsCard.Height - alturaDaAcao - Scale(24, scaleY);
+
+            for (int i = 0; i < acoes.Count; i++)
+            {
+                // A fonte vem junto: os botoes mudaram de cartao, e quem escalava era o LayoutSummaryCard.
+                ApplyScaledFont(acoes[i], 8F, contentScale, 8F, 11F);
+                SetBounds(acoes[i], col1 + (i * (larguraDaAcao + folgaDaAcao)), topoDasAcoes, larguraDaAcao, alturaDaAcao);
+                acoes[i].BringToFront();
+            }
+        }
     }
 
     private void LayoutProfilesCard()
@@ -1126,6 +1147,10 @@ public partial class SetorForm : Form
         salvarButton.Enabled = habilitar;
         BtnEditar.Enabled = habilitar;
         excluirButton.Enabled = habilitar;
+
+        // A faixa de acoes e calculada sobre os botoes VISIVEIS, e acabamos de mudar quais sao.
+        // Sem refazer o layout aqui, os botoes ficariam onde o modo anterior os deixou.
+        LayoutDetailsCard();
     }
 
     private enum ModoAcaoBotoes

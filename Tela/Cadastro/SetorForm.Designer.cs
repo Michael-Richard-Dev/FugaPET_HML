@@ -427,6 +427,9 @@ partial class SetorForm
         detailsCard.BackColor = Color.Transparent;
         detailsCard.BorderColor = Color.FromArgb(226, 232, 240);
         detailsCard.BorderRadius = 9;
+        detailsCard.Controls.Add(salvarButton);
+        detailsCard.Controls.Add(BtnEditar);
+        detailsCard.Controls.Add(excluirButton);
         detailsCard.Controls.Add(detailsTitleIconLabel);
         detailsCard.Controls.Add(detailsTitleLabel);
         detailsCard.Controls.Add(nomePerfilLabel);
@@ -598,9 +601,6 @@ partial class SetorForm
         summaryCard.Controls.Add(summarySituacaoIconLabel);
         summaryCard.Controls.Add(summarySituacaoCaptionLabel);
         summaryCard.Controls.Add(summarySituacaoValueLabel);
-        summaryCard.Controls.Add(salvarButton);
-        summaryCard.Controls.Add(BtnEditar);
-        summaryCard.Controls.Add(excluirButton);
         summaryCard.Dock = DockStyle.Fill;
         summaryCard.Location = new Point(995, 3);
         summaryCard.Name = "summaryCard";
