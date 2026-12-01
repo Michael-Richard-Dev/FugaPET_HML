@@ -2100,7 +2100,7 @@ partial class ProcessoProdutoAcabadoForm
         // 
         headerTitleIconPictureBox.BackColor = Color.Transparent;
         headerTitleIconPictureBox.Dock = DockStyle.Fill;
-        headerTitleIconPictureBox.Image = global::FugaPET_HML.Properties.Resources.production_title_icon;
+        headerTitleIconPictureBox.Image = global::FugaPET_HML.Properties.Resources.clipboard_white;
         headerTitleIconPictureBox.Location = new Point(0, 0);
         headerTitleIconPictureBox.Name = "headerTitleIconPictureBox";
         headerTitleIconPictureBox.Size = new Size(29, 29);

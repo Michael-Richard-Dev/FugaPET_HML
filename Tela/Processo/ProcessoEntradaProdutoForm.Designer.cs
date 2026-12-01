@@ -2203,7 +2203,7 @@ partial class ProcessoEntradaProdutoForm
         // 
         headerTitleIconPictureBox.BackColor = Color.Transparent;
         headerTitleIconPictureBox.Dock = DockStyle.Fill;
-        headerTitleIconPictureBox.Image = (Image)resources.GetObject("headerTitleIconPictureBox.Image");
+        headerTitleIconPictureBox.Image = global::FugaPET_HML.Properties.Resources.clipboard_white;
         headerTitleIconPictureBox.Location = new Point(0, 0);
         headerTitleIconPictureBox.Name = "headerTitleIconPictureBox";
         headerTitleIconPictureBox.Size = new Size(29, 29);

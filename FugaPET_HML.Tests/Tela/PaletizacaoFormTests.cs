@@ -261,7 +261,10 @@ public sealed class PaletizacaoFormTests
         string shell = LerProjeto("Tela", "Comum", "ShellProcessoPadraoHelper.cs");
         Assert.Contains("companyLogoPictureBox", shell, StringComparison.Ordinal);
         Assert.Contains("fuga_2026_logo", shell, StringComparison.Ordinal);
-        Assert.Contains("production_title_icon", shell, StringComparison.Ordinal);
+        // 30/11/2026: o icone do cabecalho passou do vermelho de cartao para a versao clara, e o
+        // shell passou a aplicar a identidade FugaPET como as telas de cadastro.
+        Assert.Contains("clipboard_white", shell, StringComparison.Ordinal);
+        Assert.Contains("IdentidadeVisualFugaPet.AplicarNoCabecalho(", shell, StringComparison.Ordinal);
         Assert.Contains("UsuarioLogadoUiHelper.ObterTextoUsuarioRodape()", shell, StringComparison.Ordinal);
         Assert.Contains("RodapeBancoHelper.ObterTextoBancoDados()", shell, StringComparison.Ordinal);
         Assert.Contains("Empresa:  FUGA COUROS S.A.", shell, StringComparison.Ordinal);

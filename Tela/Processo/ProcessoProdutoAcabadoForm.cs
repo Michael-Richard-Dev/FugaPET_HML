@@ -101,6 +101,11 @@ public partial class ProcessoProdutoAcabadoForm : Form
         _controller = controller ?? throw new ArgumentNullException(nameof(controller));
         InitializeComponent();
 
+        // 30/11/2026: o cabecalho passa pela identidade FugaPET, como as telas de cadastro: logo
+        // branco no lugar da marca antiga e divisor branco. O padrao vive num lugar so.
+        global::FugaPET_HML.Tela.Comum.IdentidadeVisualFugaPet.AplicarNoCabecalho(
+            companyLogoPictureBox, headerDividerLabel);
+
         // 30/11/2026: a cor do cabecalho das grades vem de EstiloGradeFugaPet, nao mais de cada Designer.
         // Aqui, DEPOIS do InitializeComponent, porque editar o .Designer.cs a mao e o que o Visual
         // Studio desfaz sem avisar quando alguem reabre a tela no modo visual.

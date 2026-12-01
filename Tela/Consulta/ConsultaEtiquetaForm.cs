@@ -22,6 +22,11 @@ public partial class ConsultaEtiquetaForm : Form
     public ConsultaEtiquetaForm()
     {
         InitializeComponent();
+
+        // 30/11/2026: o cabecalho passa pela identidade FugaPET, como as telas de cadastro: logo
+        // branco no lugar da marca antiga e divisor branco. O padrao vive num lugar so.
+        global::FugaPET_HML.Tela.Comum.IdentidadeVisualFugaPet.AplicarNoCabecalho(
+            companyLogoPictureBox, headerDividerLabel);
         cellUserText.Text = global::FugaPET_HML.Tela.Comum.UsuarioLogadoUiHelper.ObterTextoUsuarioRodape();
         cellBancoText.Text = global::FugaPET_HML.Tela.Comum.RodapeBancoHelper.ObterTextoBancoDados();
         cellTerminalText.Text = $"Terminal:  {Environment.MachineName}";

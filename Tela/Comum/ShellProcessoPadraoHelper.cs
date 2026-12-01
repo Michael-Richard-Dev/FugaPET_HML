@@ -69,8 +69,9 @@ internal static class ShellProcessoPadraoHelper
 
         PictureBox companyLogoPictureBox = new()
         {
+            Name = "companyLogoPictureBox",
             BackColor = Color.Transparent,
-            Image = FugaPET_HML.Properties.Resources.fuga_2026_logo,
+            Image = FugaPET_HML.Properties.Resources.fuga_2026_logo,   // trocado logo abaixo pela identidade
             Location = new Point(60, 5),
             Size = new Size(128, 43),
             SizeMode = PictureBoxSizeMode.Zoom,
@@ -90,6 +91,7 @@ internal static class ShellProcessoPadraoHelper
 
         Label headerDividerLabel = new()
         {
+            Name = "headerDividerLabel",
             BackColor = Color.FromArgb(100, 116, 139),
             Location = new Point(210, 8),
             Size = new Size(1, 36)
@@ -106,9 +108,10 @@ internal static class ShellProcessoPadraoHelper
         };
         PictureBox headerTitleIconPictureBox = new()
         {
+            Name = "headerTitleIconPictureBox",
             BackColor = Color.Transparent,
             Dock = DockStyle.Fill,
-            Image = FugaPET_HML.Properties.Resources.production_title_icon,
+            Image = FugaPET_HML.Properties.Resources.clipboard_white,
             SizeMode = PictureBoxSizeMode.Zoom,
             TabStop = false
         };
@@ -181,6 +184,14 @@ internal static class ShellProcessoPadraoHelper
             maximizar.Left = header.Width - 100;
             fechar.Left = header.Width - 52;
         };
+
+        // 30/11/2026: o cabecalho deste shell nascia com o logo de texto escuro e o divisor cinza,
+
+        // enquanto as telas de cadastro ja usavam a identidade FugaPET. Agora ele tambem CHAMA.
+
+        IdentidadeVisualFugaPet.AplicarNoCabecalho(companyLogoPictureBox, headerDividerLabel);
+
+        
 
         header.Controls.Add(logoSaLabel);
         header.Controls.Add(menuHeaderLabel);
